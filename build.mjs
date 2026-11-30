@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { writeFileSync, existsSync, readFileSync, rmSync, mkdirSync, cpSync } from 'node:fs';
+import { writeFileSync, existsSync, readFileSync, rmSync, cpSync } from 'node:fs';
 import { business as b, categories, dishes, featured, gallery, chefs, faqs } from './content.mjs';
 import { credits } from './photo-credits.mjs';
 import { policies } from './policies.mjs';
@@ -7,36 +7,6 @@ import { policies } from './policies.mjs';
 // Vercel publishes public/, which is recreated by every build. The editable files in site/ are never deleted.
 const publicDir = new URL('./public/', import.meta.url);
 rmSync(publicDir, { recursive: true, force: true });
-
-// Never put the preview on the public production domain. Publish only a "coming soon" page there.
-if (process.env.VERCEL_ENV === 'production' && b.preview) {
-  const holding = (title, heading, text) => `<!doctype html>
-<html lang="en-IN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${title}</title>
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#0f3d2b">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css">
-</head>
-<body>
-<main class="holding"><p class="holdingname"><span lang="kn">ಮನಿ ರುಚಿ</span> Mani Ruchi</p><h1>${heading}</h1>${text}</main>
-</body>
-</html>
-`;
-  mkdirSync(publicDir);
-  const put = (file, text) => writeFileSync(new URL(file, publicDir), text);
-  put('index.html', holding('Mani Ruchi | Coming soon', 'Our website is coming soon.', '<p>Please check back soon.</p>'));
-  put('404.html', holding('Page not found | Mani Ruchi', 'This page is not available.', '<p><a class="btn" href="/">Go to the home page</a></p>'));
-  put('robots.txt', 'User-agent: *\nAllow: /\n');
-  for (const [from, to] of [['style.css', 'style.css'], ['img/favicon.svg', 'favicon.svg']]) {
-    cpSync(new URL(`./site/assets/${from}`, import.meta.url), new URL(to, publicDir));
-  }
-  console.log('Built the "coming soon" page only, because content.mjs still has preview: true.');
-  process.exit(0);
-}
 
 // Catch mistakes in the menu in every build.
 const problems = [];

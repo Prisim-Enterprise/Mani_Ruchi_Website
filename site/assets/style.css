@@ -199,10 +199,6 @@ button { font-family: var(--text); }
 .foot .brand { margin-bottom: 0.75rem; }
 .foot .brand img { width: min(10rem, 100%); }
 
-.holding { display: grid; justify-items: center; align-content: center; gap: 1.25rem; min-height: 100vh; min-height: 100dvh; padding: 2rem var(--gutter); background: var(--green); color: var(--cream); text-align: center; }
-.holdingname { display: grid; gap: 0.25rem; font: 600 1.25rem/1.2 var(--display); }
-.holdingname span { color: var(--turmeric); font-size: 2.25rem; font-weight: 800; }
-
 /* ---------- Screen sizes ---------- */
 
 /* Big desktops, 2K, ultrawide and 4K: scale the whole design, not only the gaps. */

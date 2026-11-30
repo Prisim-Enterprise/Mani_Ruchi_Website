@@ -6,21 +6,21 @@ export const policies = [
   {
     file: 'privacy.html',
     name: 'Privacy policy',
-    intro: 'What happens to your details when you use this website, order food or apply to cook with us.',
+    intro: 'What happens to your details when you use this website, contact us or apply to cook with us.',
     sections: [
       ['Details you give us', [
-        'When you order, the website puts your dishes, name, area, preferred time and any notes into a WhatsApp message. Notes may include allergies. When you apply as a home chef, the message includes your name, area, types of food and best dishes.',
-        'We receive these details, and your WhatsApp number and profile information, only when you press send in WhatsApp. If you message or call us, we also receive what you choose to share, such as your delivery address.',
+        'This website shows our menu. It has no order or application forms, and it does not ask you to enter personal details.',
+        'If you call us or message us on Instagram, we receive your phone number or Instagram profile information, and anything you choose to share. This may include your name, area, delivery address, allergies, or the dishes you cook if you apply as a home chef.',
       ]],
       ['How we use them', [
-        'We use order details to confirm, prepare and deliver your order, arrange payment, answer questions and handle complaints. We use chef applications to review them and contact applicants. We may also keep details when the law requires it.',
+        'We use your details to answer questions and handle complaints. If you arrange an order with us directly, we also use them to confirm, prepare and deliver it, and to arrange payment. We use chef applications to review them and contact applicants. We may also keep details when the law requires it.',
       ]],
       ['Who can see them', [
         'We share only what is needed with the home chef preparing your order and the person delivering it. We may also share details when the law requires it.',
-        'WhatsApp handles messages under its own privacy policy. Our website host may process technical details, such as your IP address, to run and protect the website. The fonts come from Google, so Google also receives your IP address and browser details.',
+        'Instagram handles messages under its own privacy policy. Our website host may process technical details, such as your IP address, to run and protect the website. The fonts come from Google, so Google also receives your IP address and browser details.',
       ]],
       ['What stays on your device', [
-        'The menu page saves your chosen dishes and quantities in your browser, so they are still there when you return. It does not save your name, area or notes. Select Clear order, or clear your browser data, to remove the saved dishes.',
+        'This website does not save your menu choices or personal details in your browser.',
         'We do not add advertising cookies or visitor-tracking tools to this website.',
       ]],
       ['How long we keep details', [
@@ -36,13 +36,14 @@ export const policies = [
   {
     file: 'terms.html',
     name: 'Terms of use',
-    intro: 'The main terms for using this website and asking us to arrange an order.',
+    intro: 'The main terms for using this website and for food you arrange with us directly.',
     sections: [
       ['About Mani Ruchi', [
         'Mani Ruchi connects customers with home chefs. Home chefs prepare the food in their own kitchens, and Mani Ruchi arranges orders and delivery.',
       ]],
       ['Orders and prices', [
-        'A WhatsApp message from this website is an order request, not a confirmed order. Before you agree, we will confirm the home chef, dishes, total price, delivery charge, delivery time and payment method. Your order is confirmed only after you agree and we confirm it.',
+        'This website only shows our menu. You cannot order or pay here, and a dish on the menu may not always be available.',
+        'If you arrange an order with us directly, these terms apply. Before you agree, we will confirm the home chef, dishes, total price, delivery charge, delivery time and payment method. Your order is confirmed only after you agree and we confirm it.',
         'If a dish is not available, we will ask before changing your order. You can say no to any change.',
       ]],
       ['Food and allergies', [
@@ -53,9 +54,9 @@ export const policies = [
         'We deliver only to the areas we confirm. Please give a correct address and make sure someone can receive the food. We will contact you if there is a significant delay.',
       ]],
       ['Using this website', [
-        'Please give accurate details. Do not misuse the website, interfere with how it works, or use it for unlawful or fake orders.',
+        'Do not misuse the website, interfere with how it works, or use it for anything unlawful. Please give accurate details when you contact us.',
         'Unless stated otherwise, the Mani Ruchi name, text and website design belong to Mani Ruchi or are used with permission. Please ask before reusing them. Photos with their own licences are listed on the Photo credits page, and those licences apply to them.',
-        'WhatsApp, Instagram and other linked services have their own terms.',
+        'Instagram and other linked services have their own terms.',
       ]],
       ['Your legal rights', [
         'These terms are governed by the laws of India. Nothing in them removes or limits your rights under consumer, food-safety or privacy law, or any responsibility that cannot legally be excluded.',
@@ -66,7 +67,7 @@ export const policies = [
   {
     file: 'refunds.html',
     name: 'Cancellations and refunds',
-    intro: 'What to do if your plans change or something is wrong with your order.',
+    intro: 'You cannot order on this website. If you arrange an order with us directly, this explains what to do if your plans change or something is wrong.',
     sections: [
       ['Cancelling your order', [
         'You can cancel free of charge at any time before your order is confirmed. After that, contact us as soon as possible. We will check whether the chef has started preparing your food and explain your options.',

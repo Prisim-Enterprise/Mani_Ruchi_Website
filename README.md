@@ -33,10 +33,10 @@ The current photos are licensed stock photos, not Mani Ruchi food. Their sources
 - Send one test order and one test chef application from a phone.
 
 ## Put it on Vercel
-`vercel.json` sets the build command, the `site` folder and the security headers. Leave the Root Directory blank. **Turn on "Enable access to System Environment Variables" in the project settings before any production deployment.** Without it, Vercel cannot tell the build that it is for production, so the preview is not blocked from going live.
+`vercel.json` sets the build command, the `public` folder and the security headers. Each build copies the finished site from `site/` to `public/`, which is what Vercel publishes. Do not edit `public/`. Leave the Root Directory blank. **Turn on "Enable access to System Environment Variables" in the project settings before any production deployment.** Without it, Vercel cannot tell the build that it is for production, so the preview is not blocked from going live.
 
 - **Preview:** run `vercel deploy --environment=preview`, or push to a Git branch that is not the production branch. Turn on Deployment Protection to limit who can open it. The WhatsApp buttons use the real number, but messages are marked as tests.
-- **Live:** finish everything above, then run `vercel deploy --prod`, or push to the production branch. While `preview: true` is set, production deployments stop on purpose. If you import the project from Git, its first deployment may stop for this reason.
+- **Live:** finish everything above, then run `vercel deploy --prod`, or push to the production branch. While `preview: true` is set, production deployments show only a "coming soon" page, with no menu, ordering or policies. After launch, do not go back to `preview: true` unless you want to take the full site down.
 - Do not promote a preview deployment to production. It keeps its sample content and bypasses this check. Make a new production deployment instead.
 - If you add analytics, outside images or other outside services, update the `Content-Security-Policy` in `vercel.json` and the Privacy policy.
 - Use a paid Vercel plan. The terms limit the free Hobby plan to personal or non-commercial use.

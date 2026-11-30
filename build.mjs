@@ -101,9 +101,14 @@ const closing = `<section class="closing">${img('cutouts/gulab-jamun.webp', '', 
 const heroImage = 'cutouts/biryani.webp';
 const heroPreload = `<link rel="preload" as="image" href="assets/img/${heroImage}"${responsive(heroImage, 'p2').replace(' srcset=', ' imagesrcset=').replace(' sizes=', ' imagesizes=')} fetchpriority="high">`;
 const indexed = [];
+const motionButton = cls => `<button type="button" class="${cls}" data-motion hidden>Pause animations</button>`;
+// Floating ingredients at the top of these pages. Policy pages stay plain.
+const floatingPages = ['menu.html', 'chefs.html', 'join.html', 'about.html', '404.html'];
+const ingredients = `${hero('chilli', 'float b1')}${hero('tomato', 'float b2')}${hero('curry-leaf', 'float b3')}`;
 
 function page(file, title, desc, main, end = '') {
   const notFound = file === '404.html';
+  if (floatingPages.includes(file)) main = main.replace(/<section class="pagehead[^>]*>/, tag => tag + ingredients);
   const url = origin && !notFound ? `${origin}/${file === 'index.html' ? '' : file}` : '';
   if (url) indexed.push(url);
   const ld = {
@@ -160,15 +165,17 @@ ${end}
 ${b.legalName || b.address ? `<p>${[b.legalName, b.address].filter(Boolean).map(esc).join(', ')}</p>` : ''}
 ${b.fssai || b.gstin ? `<p>${[b.fssai && `FSSAI Lic. No. ${esc(b.fssai)}`, b.gstin && `GSTIN ${esc(b.gstin)}`].filter(Boolean).join('. ')}</p>` : ''}
 ${b.preview && missing.length ? '<p>Preview: the details and checks needed for launch are not complete.</p>' : ''}
+${motionButton('motionlink')}
 <p class="copyright">© ${years} ${esc(b.legalName || b.name)}. All rights reserved. Photos with their own licences are listed in Photo credits.</p></div>
 </div></footer>
 <script src="assets/app.js" defer></script>
+<script src="assets/motion.js" defer></script>
 </body>
 </html>
 `;
   // The 404 page can appear at any address, so its links must start from the top of the site.
   writeFileSync(new URL(file, out), notFound
-    ? html.replace(/(href|src)="(?!https?:|tel:|mailto:|#|\/)/g, '$1="/')
+    ? html.replace(/(href|src)="(?!https?:|tel:|mailto:|#|\/)/g, '$1="/').replace(/(srcset="|, )assets\//g, '$1/assets/')
     : html);
 }
 
@@ -184,7 +191,7 @@ page('index.html', 'Mani Ruchi | Homemade food in West Bengaluru',
 <section class="hero"><div class="wrap herotext"><h1>Food that feels like home, because it is made at home.</h1>
 <p>Mani Ruchi brings you food from home chefs who cook in their own kitchens.</p><div class="actions"><a class="btn" href="menu.html">See the menu</a><a class="btn outline" href="join.html">Become a chef</a></div></div>
 ${hero('chilli', 'float f1')}${hero('tomato', 'float f2')}${hero('tomato', 'float f3')}${hero('chilli', 'float f4')}
-<div class="spread" role="img" aria-label="Masala dosa, biryani and chicken curry">${hero('masala-dosa', 'plate p1')}${hero('chicken-curry', 'plate p3')}${hero('curry-leaf', 'float f5')}${hero('tomato', 'float f6')}${hero('curry-leaf', 'float f7')}${hero('biryani', 'plate p2')}</div></section>
+<div class="spread" role="img" aria-label="Masala dosa, biryani and chicken curry">${hero('masala-dosa', 'plate p1')}${hero('chicken-curry', 'plate p3')}${hero('curry-leaf', 'float f5')}${hero('tomato', 'float f6')}${hero('curry-leaf', 'float f7')}${hero('biryani', 'plate p2')}<span class="steam"><i></i><i></i><i></i></span></div></section>
 
 <section class="areas"><div class="wrap"><h2>We serve</h2><ul>${b.areas.map(a => `<li>${esc(a)}</li>`).join('')}</ul></div></section>
 
@@ -198,6 +205,9 @@ ${hero('chilli', 'float f1')}${hero('tomato', 'float f2')}${hero('tomato', 'floa
 <p class="lead">No restaurant is involved. We connect you with verified home chefs who cook in their own kitchens.</p>
 <ul class="ticks"><li>No bulk cooking and no reheating</li><li>Small batches for maximum freshness</li><li>Support for local home chefs and women entrepreneurs</li><li>More variety and more taste in every meal</li></ul>
 <a class="btn" href="chefs.html">About our chefs</a></div></div></section>
+
+<section class="band green turntable"><div class="wrap"><div class="title"><h2>From hearty meals to homemade sweets</h2><div><p>Take a look around the table.</p>${motionButton('btn outline')}</div></div></div>
+<div class="stage" role="img" aria-label="Meals, snacks, salads, pickles and sweets around a turning table"><div class="table"><span class="disc"></span><div class="ring">${categories.map(c => `<div class="spot">${img(c.image)}</div>`).join('')}</div></div></div></section>
 
 <section class="band turmeric"><div class="wrap"><div class="title"><h2>Love cooking? Earn from your own kitchen.</h2><div><p>Homemakers, passionate cooks, retired people and anyone who loves cooking can apply.</p><a class="btn dark" href="join.html">Become a home chef</a></div></div>${steps(chefSteps)}</div></section>
 

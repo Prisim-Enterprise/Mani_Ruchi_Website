@@ -31,7 +31,7 @@ export const business = {
 
 export const categories = [
   { id: 'veg', name: 'Veg meals', text: 'Homely meals, full of nutrition and taste.', image: 'cutouts/veg-thali.webp' },
-  { id: 'nonveg', name: 'Non-veg meals', text: 'Delicious meals, cooked with care.', image: 'cutouts/chicken-curry.webp' },
+  { id: 'nonveg', name: 'Non-veg meals', text: 'Delicious meals, cooked with care.', image: 'cutouts/nonveg-meal.webp' },
   { id: 'snacks', name: 'Snacks', text: 'Tasty bites for your evening hunger.', image: 'cutouts/samosa.webp' },
   { id: 'salads', name: 'Salads', text: 'Fresh, healthy and crunchy.', image: 'cutouts/garden-salad.webp' },
   { id: 'pickles', name: 'Pickles', text: 'Traditional, homemade and authentic.', image: 'cutouts/lemon-pickle.webp' },

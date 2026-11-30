@@ -1,0 +1,97 @@
+// EDIT THIS FILE to change the website's business details and menu, then run:  npm run build
+
+export const business = {
+  // Keep true until the menu below is real. It shows the sample notice, marks
+  // WhatsApp messages as tests, and asks search engines not to list the site.
+  preview: true,
+  name: 'Mani Ruchi',
+  kannada: 'ಮನಿ ರುಚಿ',
+  phone: '9663625199',
+  whatsapp: '919663625199',
+  instagram: 'mani_ruchi',
+  siteUrl: '', // Your domain, for example 'https://example.com'. If blank, Vercel's production domain is used.
+
+  // Legal details. Use real, checked details only. Blank details stay hidden.
+  // The live site (preview: false) will not build until the required ones are filled in.
+  legalName: '', // Required: full registered business name
+  address: '', // Required: full business address
+  fssai: '', // Required: Mani Ruchi's own FSSAI licence number
+  grievance: { name: '', designation: '', phone: '', email: '' }, // Required: name, designation, and a phone or email
+  email: '', // Optional: customer support email
+  gstin: '', // Add if registered for GST
+  copyrightYear: 2026, // Year the website was first published
+  policiesApproved: false, // Change to true only after the business and a lawyer approve policies.mjs
+  // Change these to true only after the business has really checked them.
+  claimsApproved: false, // Every claim (including in the logo), FAQ, delivery area and photo is correct
+  complianceApproved: false, // An adviser has checked that all required seller, chef, FSSAI, food and price details are shown
+  policyDate: '', // Required: date the policies were approved, for example '15 January 2027'
+
+  areas: ['Vijayanagar', 'Chandra Layout', 'Attiguppe', 'RPC Layout', 'Nagarabhavi', 'Govindarajanagar'],
+};
+
+export const categories = [
+  { id: 'veg', name: 'Veg meals', text: 'Homely meals, full of nutrition and taste.', image: 'cutouts/idli-sambar.webp' },
+  { id: 'nonveg', name: 'Non-veg meals', text: 'Delicious meals, cooked with care.', image: 'cutouts/chicken-curry.webp' },
+  { id: 'snacks', name: 'Snacks', text: 'Tasty bites for your evening hunger.', image: 'cutouts/samosa.webp' },
+  { id: 'salads', name: 'Salads', text: 'Fresh, healthy and crunchy.', image: 'cutouts/garden-salad.webp' },
+  { id: 'pickles', name: 'Pickles', text: 'Traditional, homemade and authentic.', image: 'cutouts/lemon-pickle.webp' },
+  { id: 'sweets', name: 'Sweets', text: 'Homemade for your sweet moments.', image: 'cutouts/besan-laddu.webp' },
+];
+
+// Category images have transparent backgrounds (cutouts folder).
+
+// SAMPLE DISHES. Replace these with the real menu.
+// Remove sample: true only when the dish and its details are real. The live site will not build with samples.
+// Real dishes also need these, checked with the chef who cooks the dish:
+//   ingredients: 'Full ingredient list'
+//   allergens: 'What it contains, and what it may contain from the kitchen'
+// Optional, unless your adviser says they are required:
+//   nutrition: 'Nutrition information', chef: 'Exact name of a chef listed below'
+// price: a number in rupees (for example 120), or null to show "Price on WhatsApp".
+// image: a photo in site/assets/img, such as photos/my-dish.jpg. Landscape (6:5) works best.
+// The current photos are licensed stock photos. Replace them with photos of the real food.
+export const dishes = [
+  { sample: true, id: 'veg-meal', category: 'veg', name: 'Banana leaf veg meal', text: 'Rice with papad and a spread of vegetarian sides.', diet: 'veg', price: null, image: 'photos/veg-meal.webp' },
+  { sample: true, id: 'idli-sambar', category: 'veg', name: 'Idli and sambar', text: 'Soft steamed idlis with hot sambar.', diet: 'veg', price: null, image: 'photos/idli-sambar.webp' },
+  { sample: true, id: 'masala-dosa', category: 'veg', name: 'Masala dosa', text: 'Crisp dosa, potato filling, sambar and chutney.', diet: 'veg', price: null, image: 'photos/masala-dosa.webp' },
+  { sample: true, id: 'chicken-biryani', category: 'nonveg', name: 'Chicken biryani', text: 'Spiced rice and chicken with fresh herbs.', diet: 'nonveg', price: null, image: 'photos/chicken-biryani.webp' },
+  { sample: true, id: 'chicken-curry', category: 'nonveg', name: 'Chicken curry', text: 'Chicken in a spiced home-style gravy.', diet: 'nonveg', price: null, image: 'photos/chicken-curry.webp' },
+  { sample: true, id: 'egg-curry', category: 'nonveg', name: 'Egg curry', text: 'Boiled eggs in onion and tomato gravy.', diet: 'nonveg', price: null, image: 'photos/egg-curry.webp' },
+  { sample: true, id: 'medu-vada', category: 'snacks', name: 'Medu vada', text: 'Crisp outside, soft inside, with chutney.', diet: 'veg', price: null, image: 'photos/medu-vada.webp' },
+  { sample: true, id: 'samosa', category: 'snacks', name: 'Samosa', text: 'Spiced potato in crisp pastry, with chutney.', diet: 'veg', price: null, image: 'photos/samosa.webp' },
+  { sample: true, id: 'onion-pakoda', category: 'snacks', name: 'Onion pakoda', text: 'Crunchy onion fritters for tea time.', diet: 'veg', price: null, image: 'photos/onion-pakoda.webp' },
+  { sample: true, id: 'garden-salad', category: 'salads', name: 'Garden salad', text: 'Greens with tomato, carrot and sweetcorn.', diet: 'veg', price: null, image: 'photos/garden-salad.webp' },
+  { sample: true, id: 'kosambari', category: 'salads', name: 'Cucumber kosambari', text: 'Fresh cucumber salad with a South Indian touch.', diet: 'veg', price: null, image: 'photos/kosambari.webp' },
+  { sample: true, id: 'moong-sprouts', category: 'salads', name: 'Moong sprouts', text: 'Fresh, crunchy sprouted green moong.', diet: 'veg', price: null, image: 'photos/moong-sprouts.webp' },
+  { sample: true, id: 'mango-pickle', category: 'pickles', name: 'Mango pickle', text: 'Mango pieces in a spicy masala.', diet: 'veg', price: null, image: 'photos/mango-pickle.webp' },
+  { sample: true, id: 'lemon-pickle', category: 'pickles', name: 'Lemon pickle', text: 'Tangy lemon in a warm spice mix.', diet: 'veg', price: null, image: 'photos/lemon-pickle.webp' },
+  { sample: true, id: 'garlic-pickle', category: 'pickles', name: 'Garlic pickle', text: 'Garlic cloves in spiced oil.', diet: 'veg', price: null, image: 'photos/garlic-pickle.webp' },
+  { sample: true, id: 'besan-laddu', category: 'sweets', name: 'Besan laddu', text: 'Roasted gram flour, ghee and nuts.', diet: 'veg', price: null, image: 'photos/besan-laddu.webp' },
+  { sample: true, id: 'coconut-laddu', category: 'sweets', name: 'Coconut laddu', text: 'Soft laddus rolled in coconut.', diet: 'veg', price: null, image: 'photos/coconut-laddu.webp' },
+  { sample: true, id: 'gulab-jamun', category: 'sweets', name: 'Gulab jamun', text: 'Soft, golden and soaked in sugar syrup.', diet: 'veg', price: null, image: 'photos/gulab-jamun.webp' },
+];
+
+// These dishes appear in the photo cards on the home page (use dish ids from above).
+export const featured = ['masala-dosa', 'chicken-curry', 'medu-vada'];
+
+// Home page gallery: [photo, description]. The first photo is the large one.
+export const gallery = [
+  ['photos/banana-leaf-meal.webp', 'Rice, papad and side dishes on a banana leaf'],
+  ['photos/samosa.webp', 'Samosas with two chutneys and green chillies'],
+  ['photos/gulab-jamun.webp', 'A bowl of gulab jamun'],
+  ['photos/kosambari.webp', 'Cucumber kosambari in a steel bowl'],
+  ['photos/egg-curry.webp', 'Egg curry in a small pan'],
+];
+
+// Add real chefs only, with their permission. Example:
+// { name: 'Name', area: 'Vijayanagar', speciality: 'What they cook', story: 'A short story.', fssai: 'Their FSSAI number', image: 'photos/chef-name.jpg' }
+export const chefs = [];
+
+export const faqs = [
+  ['Is Mani Ruchi a cloud kitchen?', 'No. Mani Ruchi is a platform that connects home chefs with food lovers. Each chef cooks in their own home kitchen.'],
+  ['How do I order?', 'Choose dishes on the menu page, fill in your details and continue to WhatsApp. Your order is written out for you, so check it and press send. It is confirmed only when the team replies.'],
+  ['How will I know the price and delivery time?', 'The team confirms availability, price, delivery and payment with you on WhatsApp before your order is final.'],
+  ['Where do you deliver?', 'We serve Vijayanagar, Chandra Layout, Attiguppe, RPC Layout, Nagarabhavi and Govindarajanagar.'],
+  ['Is there an app?', 'The Mani Ruchi app is being built. Until it is ready, you can get in touch on WhatsApp.'],
+  ['Who can join as a home chef?', 'Homemakers, passionate cooks, retired people and anyone who loves cooking can apply.'],
+];

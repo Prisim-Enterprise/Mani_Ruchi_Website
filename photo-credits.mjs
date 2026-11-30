@@ -2,6 +2,14 @@
 // CC BY photos must keep their credit. Remove an entry only after removing its photo.
 export const credits = [
   {
+    "shows": "Non-veg thali",
+    "title": "A large, Kerala-style non-veg thali meal served on a plate, with various dishes in small bowls, including rice, fried fish, papadum, and curries, on a table.",
+    "by": "Ajith R N",
+    "licence": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://wordpress.org/photos/photo/97665fa48f/"
+  },
+  {
     "shows": "Veg thali",
     "title": "South Indian Thali @ Sangeetha @ Paris (35221855495)",
     "by": "Guilhem Vellut from Paris, France",

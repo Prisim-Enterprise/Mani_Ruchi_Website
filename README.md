@@ -7,7 +7,7 @@ Open `site/index.html` in a browser to view the website.
 2. Put food photos in `site/assets/img/photos/` (landscape, about 1080 x 900). Put category pictures with transparent backgrounds in `site/assets/img/cutouts/`. Then use their names in `content.mjs`, for example `photos/my-dish.jpg`. The large pictures at the top and bottom of the home page, and the Chefs and About photos, are set in `build.mjs`.
 3. Run `npm run build` in this folder. Node.js 22 is required, but there is nothing to install.
 
-Do not edit the `.html` files in `site/`. Each build replaces them. The build also replaces `robots.txt` and `sitemap.xml`. Styles are in `site/assets/style.css`. The code for the phone navigation and menu filters is in `site/assets/app.js`.
+Do not edit the `.html` files in `site/`. Each build replaces them. The build also replaces `robots.txt` and `sitemap.xml`. Styles are in `site/assets/style.css`. The code for the phone navigation and menu filters is in `site/assets/app.js`. The 3D movement is in `site/assets/motion.js` and the "3D movement" part of `style.css`. Keep the pause button and the reduced-motion styles. The turntable on the home page is designed for six categories, so update the `.spot` styles if that number changes.
 
 The menu is for viewing only. Visitors cannot order or apply to be a chef on the website. They can call or use Instagram instead.
 

@@ -1,14 +1,14 @@
 // EDIT THIS FILE to change the website's business details and menu, then run:  npm run build
 
 export const business = {
-  // Keep true until the menu below is real. It shows the sample notice, marks
-  // WhatsApp messages as tests, and asks search engines not to list the site.
+  // Keep true until the menu below is real. It shows the sample notice and
+  // asks search engines not to list the site.
   preview: true,
   name: 'Mani Ruchi',
   kannada: 'ಮನಿ ರುಚಿ',
   phone: '9663625199',
-  whatsapp: '919663625199',
-  instagram: 'mani_ruchi',
+  phoneIntl: '919663625199', // The same number with the country code, used for call links
+  instagram: 'mani__ruchi',
   siteUrl: '', // Your domain, for example 'https://example.com'. If blank, Vercel's production domain is used.
 
   // Legal details. Use real, checked details only. Blank details stay hidden.
@@ -47,7 +47,7 @@ export const categories = [
 //   allergens: 'What it contains, and what it may contain from the kitchen'
 // Optional, unless your adviser says they are required:
 //   nutrition: 'Nutrition information', chef: 'Exact name of a chef listed below'
-// price: a number in rupees (for example 120), or null to show "Price on WhatsApp".
+// price: a number in rupees (for example 120), or null to show no price.
 // image: a photo in site/assets/img, such as photos/my-dish.jpg. Landscape (6:5) works best.
 // The current photos are licensed stock photos. Replace them with photos of the real food.
 export const dishes = [
@@ -89,9 +89,8 @@ export const chefs = [];
 
 export const faqs = [
   ['Is Mani Ruchi a cloud kitchen?', 'No. Mani Ruchi is a platform that connects home chefs with food lovers. Each chef cooks in their own home kitchen.'],
-  ['How do I order?', 'Choose dishes on the menu page, fill in your details and continue to WhatsApp. Your order is written out for you, so check it and press send. It is confirmed only when the team replies.'],
-  ['How will I know the price and delivery time?', 'The team confirms availability, price, delivery and payment with you on WhatsApp before your order is final.'],
-  ['Where do you deliver?', 'We serve Vijayanagar, Chandra Layout, Attiguppe, RPC Layout, Nagarabhavi and Govindarajanagar.'],
-  ['Is there an app?', 'The Mani Ruchi app is being built. Until it is ready, you can get in touch on WhatsApp.'],
+  ['Can I order on this website?', 'No. You can see the menu here, but you cannot place an order. If you have a question, call us or message us on Instagram.'],
+  ['Which areas do you serve?', 'We serve Vijayanagar, Chandra Layout, Attiguppe, RPC Layout, Nagarabhavi and Govindarajanagar.'],
+  ['Is there an app?', 'The Mani Ruchi app is being built. Until it is ready, you can call us or message us on Instagram.'],
   ['Who can join as a home chef?', 'Homemakers, passionate cooks, retired people and anyone who loves cooking can apply.'],
 ];

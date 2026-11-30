@@ -7,7 +7,9 @@ Open `site/index.html` in a browser to view the website.
 2. Put food photos in `site/assets/img/photos/` (landscape, about 1080 x 900). Put category pictures with transparent backgrounds in `site/assets/img/cutouts/`. Then use their names in `content.mjs`, for example `photos/my-dish.jpg`. The large pictures at the top and bottom of the home page, and the Chefs and About photos, are set in `build.mjs`.
 3. Run `npm run build` in this folder. Node.js 22 is required, but there is nothing to install.
 
-Do not edit the `.html` files in `site/`. Each build replaces them. The build also replaces `robots.txt` and `sitemap.xml`. Styles are in `site/assets/style.css` and the ordering code is in `site/assets/app.js`.
+Do not edit the `.html` files in `site/`. Each build replaces them. The build also replaces `robots.txt` and `sitemap.xml`. Styles are in `site/assets/style.css`. The code for the phone navigation and menu filters is in `site/assets/app.js`.
+
+The menu is for viewing only. Visitors cannot order or apply to be a chef on the website. They can call or use Instagram instead.
 
 ## Photos
 Smaller copies of the current photos are in `site/assets/img/small/`. If you replace a photo, the site uses your new full-size photo until smaller copies are made, so keep new photos small (under about 200 KB). The picture shown when someone shares a link is `site/assets/img/share.jpg` (1200 x 630). It shows the logo and a stock photo, so replace it if either changes.
@@ -16,11 +18,11 @@ The current photos are licensed stock photos, not Mani Ruchi food. Their sources
 
 ## Before launch
 - Replace the stock photos with photos of the real food. This matters most on the menu, so customers are not misled.
-- Replace every sample dish, and add real prices or keep `price: null`. Add checked `ingredients` and `allergens` to each dish, then remove `sample: true`. Never guess allergens.
+- Replace every sample dish, and add real prices or keep `price: null` to show no price. Add checked `ingredients` and `allergens` to each dish, then remove `sample: true`. Never guess allergens.
 - If you have a sharper original logo (SVG, PDF, AI or a large PNG), use it to replace the current images. The supplied image is slightly blurred. `brand/logo-transparent.png` is the cleaned version.
 - Confirm the logo claims: "Freshly prepared", "Healthy & tasty" and "100% homemade".
 - Confirm every claim with the business: verified chefs, clean kitchens, hygienic food, small batches, no bulk cooking and no reheating.
-- Confirm the delivery areas and their spellings, the order process and the FAQ answers.
+- Confirm the delivery areas and their spellings, the contact details and the FAQ answers.
 - When every claim, photo, area and FAQ is confirmed, set `claimsApproved: true`.
 - Ask a lawyer or compliance adviser to confirm the business structure and rules that apply, including the e-commerce, FSSAI and privacy rules. Ask a CA about GST.
 - Add the legal name, address, Mani Ruchi's FSSAI number and grievance officer details to `content.mjs`. Add the GSTIN if there is one.
@@ -30,13 +32,13 @@ The current photos are licensed stock photos, not Mani Ruchi food. Their sources
 - The live build checks that the required fields are filled in. It cannot check that they are correct or that every law is being followed.
 - Add your domain as `siteUrl` in `content.mjs`. If it is blank, builds on Vercel use the project's production domain (turn on "Enable access to System Environment Variables" in the project settings), but a live build on your computer will stop.
 - Set `preview: false` in `content.mjs`, then run `npm run build`.
-- Send one test order and one test chef application from a phone.
+- On a phone, check the menu filters, call links and Instagram links.
 
 ## Put it on Vercel
 `vercel.json` sets the build command, the `public` folder and the security headers. Each build copies the finished site from `site/` to `public/`, which is what Vercel publishes. Do not edit `public/`. Leave the Root Directory blank. **Turn on "Enable access to System Environment Variables" in the project settings before any production deployment.** Without it, Vercel cannot tell the build that it is for production, so the preview is not blocked from going live.
 
-- **Preview:** run `vercel deploy --environment=preview`, or push to a Git branch that is not the production branch. Turn on Deployment Protection to limit who can open it. The WhatsApp buttons use the real number, but messages are marked as tests.
-- **Live:** finish everything above, then run `vercel deploy --prod`, or push to the production branch. While `preview: true` is set, production deployments show only a "coming soon" page, with no menu, ordering or policies. After launch, do not go back to `preview: true` unless you want to take the full site down.
+- **Preview:** run `vercel deploy --environment=preview`, or push to a Git branch that is not the production branch. Turn on Deployment Protection to limit who can open it.
+- **Live:** finish everything above, then run `vercel deploy --prod`, or push to the production branch. While `preview: true` is set, production deployments show only a "coming soon" page, with no menu or policies. After launch, do not go back to `preview: true` unless you want to take the full site down.
 - Do not promote a preview deployment to production. It keeps its sample content and bypasses this check. Make a new production deployment instead.
 - If you add analytics, outside images or other outside services, update the `Content-Security-Policy` in `vercel.json` and the Privacy policy.
 - Use a paid Vercel plan. The terms limit the free Hobby plan to personal or non-commercial use.

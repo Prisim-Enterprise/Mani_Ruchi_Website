@@ -2,6 +2,14 @@
 // CC BY photos must keep their credit. Remove an entry only after removing its photo.
 export const credits = [
   {
+    "shows": "Veg thali",
+    "title": "South Indian Thali @ Sangeetha @ Paris (35221855495)",
+    "by": "Guilhem Vellut from Paris, France",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:South_Indian_Thali_@_Sangeetha_@_Paris_(35221855495).jpg"
+  },
+  {
     "shows": "Veg meal",
     "title": "Onam Sadhya - Grand Traditional Vegetarian Feast Served On A Banana Leaf - WikiConference India 2026 - Kochi 2026-09-04 03499",
     "by": "Gangulybiswarup",

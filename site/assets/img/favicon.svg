@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" preserveAspectRatio="xMidYMid meet"><defs>
+<linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbfdfc"/><stop offset=".45" stop-color="#b9c4c2"/><stop offset=".7" stop-color="#e9efed"/><stop offset="1" stop-color="#8d9a98"/></linearGradient>
+<radialGradient id="fried" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#e9a343"/><stop offset=".6" stop-color="#c06f22"/><stop offset="1" stop-color="#8a4413"/></radialGradient>
+<radialGradient id="white" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#f4efe2"/><stop offset="1" stop-color="#d3cbb6"/></radialGradient>
+<linearGradient id="dosa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7cf7c"/><stop offset=".45" stop-color="#d98f35"/><stop offset="1" stop-color="#96501a"/></linearGradient>
+<linearGradient id="leaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#78b843"/><stop offset=".5" stop-color="#4d9437"/><stop offset="1" stop-color="#2f7433"/></linearGradient>
+</defs><rect width="64" height="64" rx="16" fill="#0f3d2b"/><path d="M12 32L32 14L52 32V50H12Z" fill="#fff6e3"/><path d="M20 35H44Q43 47 32 47T20 35Z" fill="#c94f2a"/><path d="M27 31q-3 -4 0 -7M36 31q-3 -4 0 -7" fill="none" stroke="#c94f2a" stroke-width="2.6" stroke-linecap="round"/></svg>

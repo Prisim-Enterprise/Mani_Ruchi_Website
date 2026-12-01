@@ -9,7 +9,7 @@ export const business = {
   phone: '9663625199',
   phoneIntl: '919663625199', // The same number with the country code, used for call links
   instagram: 'mani__ruchi',
-  siteUrl: '', // Your domain, for example 'https://example.com'. If blank, Vercel's production domain is used.
+  siteUrl: 'https://www.maniruchi.com', // The main domain, used for search engines and shared links. If blank, Vercel's production domain is used.
 
   // Legal details. Use real, checked details only. Blank details stay hidden.
   // The live site (preview: false) will not build until the required ones are filled in.

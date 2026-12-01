@@ -7,16 +7,17 @@ Open `site/index.html` in a browser to view the website.
 2. Put food photos in `site/assets/img/photos/` (landscape, about 1080 x 900). Put category pictures with transparent backgrounds in `site/assets/img/cutouts/`. Then use their names in `content.mjs`, for example `photos/my-dish.jpg`. The large pictures at the top and bottom of the home page, and the Chefs and About photos, are set in `build.mjs`.
 3. Run `npm run build` in this folder. Node.js 22 is required, but there is nothing to install.
 
-Do not edit the `.html` files in `site/`. Each build replaces them. The build also replaces `robots.txt` and `sitemap.xml`. Styles are in `site/assets/style.css`. The code for the phone navigation and menu filters is in `site/assets/app.js`. The 3D movement is in `site/assets/motion.js` and the "3D movement" part of `style.css`. Keep the pause button and the reduced-motion styles. The turntable on the home page is designed for six categories, so update the `.spot` styles if that number changes.
+Do not edit the `.html` files in `site/`. Each build replaces them. The build also replaces `robots.txt` and `sitemap.xml`. Styles are in `site/assets/style.css`. The code for the phone navigation and menu filters is in `site/assets/app.js`. The 3D movement is in `site/assets/motion.js` and the "3D movement" part of `style.css`. Keep the pause button and the reduced-motion styles. The moving dishes at the top of the home page are set in `build.mjs` (`heroDishes`). There must be seven round cut-outs, and the first one starts in the centre. The round table on the home page shows six dishes around a middle dish. They are set in `build.mjs` (`tableDishes`), separately from the categories. Use only round dishes photographed from directly above, cut out to the edge of the plate. If the number changes, update the `.seat` styles.
 
 The menu is for viewing only. Visitors cannot order or apply to be a chef on the website. They can call or use Instagram instead.
 
 ## Photos
 Smaller copies of the current photos are in `site/assets/img/small/`. If you replace a photo, the site uses your new full-size photo until smaller copies are made, so keep new photos small (under about 200 KB). The picture shown when someone shares a link is `site/assets/img/share.jpg` (1200 x 630). It shows the logo and a stock photo, so replace it if either changes.
 
-The current photos are licensed stock photos, not Mani Ruchi food. Their sources and licences are in `photo-credits.mjs`, which creates the Photo credits page. Keep the credit for every CC BY photo you use. Remove a credit only when its photo, and any cut-out made from it, is no longer used.
+Except for the gulab jamun photo, the current photos are licensed stock photos, not Mani Ruchi food. The gulab jamun photo was supplied for this site. Its source and licence are not recorded. Their sources and licences are in `photo-credits.mjs`, which creates the Photo credits page. Keep the credit for every CC BY photo you use. Remove a credit only when its photo, and any cut-out made from it, is no longer used.
 
 ## Before launch
+- Before publishing the gulab jamun photo, confirm that Mani Ruchi took it or has permission to use it. If it needs a credit, add one to `photo-credits.mjs`. If there is no permission, replace `gulab-jamun.webp` in both `photos/` and `cutouts/`. The supplied picture was only 475 x 500, so use a larger original if you have one.
 - Replace the stock photos with photos of the real food. This matters most on the menu, so customers are not misled.
 - Replace every sample dish, and add real prices or keep `price: null` to show no price. Add checked `ingredients` and `allergens` to each dish, then remove `sample: true`. Never guess allergens.
 - If you have a sharper original logo (SVG, PDF, AI or a large PNG), use it to replace the current images. The supplied image is slightly blurred. `brand/logo-transparent.png` is the cleaned version.

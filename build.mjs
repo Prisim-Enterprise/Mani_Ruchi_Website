@@ -74,10 +74,11 @@ const srcset = file => {
   return srcsets.get(file);
 };
 const imgSizes = (file, cls) => {
-  if (/\bp2\b/.test(cls)) return '(max-width: 37.5em) 66vw, max(16rem, 31.5vw)';
-  if (/\bplate\b/.test(cls)) return '(max-width: 37.5em) 50vw, max(13rem, 25vw)';
+  if (/\bstar\b/.test(cls)) return '(max-width: 45em) 56vw, clamp(11rem, min(34vw, 50vh), 46rem)';
   if (/\bfloat\b/.test(cls)) return '(max-width: 37.5em) 15vw, 8vw';
   if (cls === 'pic') return '(max-width: 45em) 50vw, (max-width: 67.5em) 33vw, 20vw';
+  if (/\bmiddle\b/.test(cls)) return '(max-width: 45em) 33vw, 15rem';
+  if (/\bserved\b/.test(cls)) return '(max-width: 45em) 25vw, 11rem';
   if (/\bside\b/.test(cls)) return 'max(15rem, 25vw)';
   if (file.startsWith('cutouts/')) return '(max-width: 37.5em) 8.25rem, (max-width: 56.25em) 13.75rem, 19.375rem';
   return '(max-width: 45em) 100vw, 50vw';
@@ -98,8 +99,20 @@ const steps = list => `<ol class="steps">${list.map(([h, t]) => `<li><h3>${h}</h
 const faqList = `<div class="faqs">${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>`;
 const closing = `<section class="closing">${img('cutouts/gulab-jamun.webp', '', 'side left')}<div class="wrap"><h2>What would you like to eat?</h2><div class="actions"><a class="btn light" href="menu.html">See the menu</a><a class="btn outline" href="about.html#contact">Contact us</a></div></div>${img('cutouts/samosa.webp', '', 'side right')}</section>`;
 
-const heroImage = 'cutouts/biryani.webp';
-const heroPreload = `<link rel="preload" as="image" href="assets/img/${heroImage}"${responsive(heroImage, 'p2').replace(' srcset=', ' imagesrcset=').replace(' sizes=', ' imagesizes=')} fetchpriority="high">`;
+// The round table on the home page, seen from above. Use round dishes photographed from directly above, cut out to the edge of the plate.
+// There must be six around the edge. Biryani is in the middle.
+const tableDishes = ['masala-dosa', 'nonveg-meal', 'paddu', 'garden-salad', 'chilli-pickle', 'coconut-laddu-plate'];
+const around = (n, start, shape) => Array.from({ length: n }, (_, i) => `<g transform="rotate(${start + i * 360 / n} 500 500)">${shape}</g>`).join('');
+const tableArt = '<svg viewBox="0 0 1000 1000" aria-hidden="true"><circle cx="500" cy="500" r="500" fill="#933214"/><circle cx="500" cy="500" r="490" fill="#f3b52f"/><circle cx="500" cy="500" r="482" fill="#fff6e3"/>'
+  + '<g fill="none" stroke="#b9431f" stroke-width="3"><circle cx="500" cy="500" r="466"/><circle cx="500" cy="500" r="194"/></g>'
+  + around(6, 30, '<g fill="#b9431f" transform="translate(110 2) scale(.78)"><path d="M500 64c24 30 24 62 0 92c-24-30-24-62 0-92z"/><path d="M490 160c-38-2-62-22-70-56c36 2 60 22 70 56z"/><path d="M510 160c38-2 62-22 70-56c-36 2-60 22-70 56z"/></g><circle cx="500" cy="262" r="5" fill="#b9431f"/><g fill="#f3b52f"><circle cx="500" cy="150" r="10"/><circle cx="500" cy="182" r="8"/><circle cx="500" cy="212" r="7"/><circle cx="500" cy="238" r="5"/></g>')
+  + '</svg>';
+
+// Dishes in the moving display at the top of the home page, in the order they reach the centre. Use round cut-outs.
+// There must be seven: one in the centre, two on each side, and two waiting out of sight.
+const heroDishes = ['biryani', 'masala-dosa', 'chicken-curry', 'veg-meal', 'paddu', 'garden-salad', 'nonveg-meal'];
+const heroImage = `cutouts/${heroDishes[0]}.webp`;
+const heroPreload = `<link rel="preload" as="image" href="assets/img/${heroImage}"${responsive(heroImage, 'star').replace(' srcset=', ' imagesrcset=').replace(' sizes=', ' imagesizes=')} fetchpriority="high">`;
 const indexed = [];
 const motionButton = cls => `<button type="button" class="${cls}" data-motion hidden>Pause animations</button>`;
 // Floating ingredients at the top of these pages. Policy pages stay plain.
@@ -188,10 +201,11 @@ const chefSteps = [
 
 page('index.html', 'Mani Ruchi | Homemade food in West Bengaluru',
   'Homemade meals, snacks, pickles and sweets from home chefs in West Bengaluru. See the Mani Ruchi menu.', `
-<section class="hero"><div class="wrap herotext"><h1>Food that feels like home, because it is made at home.</h1>
-<p>Mani Ruchi brings you food from home chefs who cook in their own kitchens.</p><div class="actions"><a class="btn" href="menu.html">See the menu</a><a class="btn outline" href="join.html">Become a chef</a></div></div>
-${hero('chilli', 'float f1')}${hero('tomato', 'float f2')}${hero('tomato', 'float f3')}${hero('chilli', 'float f4')}
-<div class="spread" role="img" aria-label="Masala dosa, biryani and chicken curry">${hero('masala-dosa', 'plate p1')}${hero('chicken-curry', 'plate p3')}${hero('curry-leaf', 'float f5')}${hero('tomato', 'float f6')}${hero('curry-leaf', 'float f7')}${hero('biryani', 'plate p2')}<span class="steam"><i></i><i></i><i></i></span></div></section>
+<section class="hero"><div class="wrap herotext"><h1>Served with perfection</h1>
+<p>Mani Ruchi brings you food from home chefs who cook in their own kitchens.</p><div class="actions"><a class="btn light" href="menu.html">See the menu</a><a class="btn outline" href="join.html">Become a chef</a></div></div>
+<svg class="wave" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150C220 20 430 20 690 130S1190 270 1440 90V320H0Z"/></svg>
+${hero('curry-leaf', 'float l1')}${hero('curry-leaf', 'float l2')}
+<div class="showcase" role="img" aria-label="Biryani, masala dosa, chicken curry and other dishes, shown one at a time">${heroDishes.map((name, i) => `<div class="item" data-slot="${i}"><div class="bob">${hero(name, 'star').replace('<img', `<img fetchpriority="${i ? 'low' : 'high'}"`)}</div></div>`).join('')}</div></section>
 
 <section class="areas"><div class="wrap"><h2>We serve</h2><ul>${b.areas.map(a => `<li>${esc(a)}</li>`).join('')}</ul></div></section>
 
@@ -201,13 +215,14 @@ ${hero('chilli', 'float f1')}${hero('tomato', 'float f2')}${hero('tomato', 'floa
 <section class="band green"><div class="wrap"><div class="title"><h2>A taste of our menu</h2><div><p>${b.preview ? 'These are sample dishes. The real menu is on its way.' : 'Pick a dish to see more like it on the menu.'}</p><a class="btn light" href="menu.html">See the full menu</a></div></div>
 <div class="features">${featured.map(id => dishes.find(d => d.id === id)).map(d => `<a class="feature" href="menu.html#${d.category}">${img(d.image, d.name)}<h3>${esc(d.name)}</h3><p>${esc(d.text)}</p></a>`).join('')}</div></div></section>
 
-<section class="band"><div class="wrap split">${scene('spice-box', 'A steel spice box filled with Indian spices')}<div><h2>Not a cloud kitchen. A home kitchen.</h2>
+<section class="band"><div class="wrap split">${scene('spice-box', 'Seven small bowls of colourful ground spices on a dark surface')}<div><h2>Not a cloud kitchen. A home kitchen.</h2>
 <p class="lead">No restaurant is involved. We connect you with verified home chefs who cook in their own kitchens.</p>
 <ul class="ticks"><li>No bulk cooking and no reheating</li><li>Small batches for maximum freshness</li><li>Support for local home chefs and women entrepreneurs</li><li>More variety and more taste in every meal</li></ul>
 <a class="btn" href="chefs.html">About our chefs</a></div></div></section>
 
-<section class="band green turntable"><div class="wrap"><div class="title"><h2>From hearty meals to homemade sweets</h2><div><p>Take a look around the table.</p>${motionButton('btn outline')}</div></div></div>
-<div class="stage" role="img" aria-label="Meals, snacks, salads, pickles and sweets around a turning table"><div class="table"><span class="disc"></span><div class="ring">${categories.map(c => `<div class="spot">${img(c.image)}</div>`).join('')}</div></div></div></section>
+<section class="band green"><div class="wrap split tablesplit"><div><h2>From hearty meals to homemade sweets</h2><p class="lead">Take a look around the table.</p>
+<div class="actions"><a class="btn light" href="menu.html">See the menu</a>${motionButton('btn outline')}</div></div>
+<div class="turntable" role="img" aria-label="A round table seen from above, with biryani in the middle and a dosa, a non-veg thali, paddu, salad, chilli pickle and coconut laddus around it"><div class="tabletop">${tableArt}${img('cutouts/biryani.webp', '', 'served middle')}${tableDishes.map(name => `<div class="seat">${img(`cutouts/${name}.webp`, '', 'served')}</div>`).join('')}</div></div></div></section>
 
 <section class="band turmeric"><div class="wrap"><div class="title"><h2>Love cooking? Earn from your own kitchen.</h2><div><p>Homemakers, passionate cooks, retired people and anyone who loves cooking can apply.</p><a class="btn dark" href="join.html">Become a home chef</a></div></div>${steps(chefSteps)}</div></section>
 
@@ -240,7 +255,7 @@ page('chefs.html', 'Our home chefs | Mani Ruchi',
 <section class="pagehead"><div class="wrap title"><h1>Real cooks, real home kitchens</h1><p>Our home chefs cook fresh food in small batches.</p></div></section>
 <section class="band"><div class="wrap">${chefs.length
     ? `<div class="chefs">${chefs.map(c => `<article class="chef">${img(c.image, c.name)}<h2>${esc(c.name)}</h2><p><strong>${esc(c.speciality)}</strong>, ${esc(c.area)}</p><p>${esc(c.story)}</p>${c.fssai ? `<p>FSSAI: ${esc(c.fssai)}</p>` : ''}</article>`).join('')}</div>`
-    : `<div class="split">${scene('spices', 'Steel tins of turmeric, chilli and other ground spices')}<div><h2>Chef profiles are coming soon</h2><p class="lead">Soon you can meet the people behind the food here, with their areas, specialities and stories.</p><p>Do people always ask you to cook your best dish again? You could be one of our chefs.</p><a class="btn after" href="join.html">Become a home chef</a></div></div>`}</div></section>
+    : `<div class="split">${scene('spices', 'Spoons of ground and whole spices on a dark surface')}<div><h2>Chef profiles are coming soon</h2><p class="lead">Soon you can meet the people behind the food here, with their areas, specialities and stories.</p><p>Do people always ask you to cook your best dish again? You could be one of our chefs.</p><a class="btn after" href="join.html">Become a home chef</a></div></div>`}</div></section>
 <section class="band green"><div class="wrap"><h2>How our chefs cook</h2><ul class="promises"><li><h3>In real homes</h3><p>Verified home chefs cook in their own clean kitchens.</p></li><li><h3>In small batches</h3><p>There is no bulk cooking, so your food is as fresh as possible.</p></li><li><h3>Without reheating</h3><p>Your food is cooked fresh, not warmed up again.</p></li></ul></div></section>`, closing);
 
 page('join.html', 'Become a home chef | Mani Ruchi',

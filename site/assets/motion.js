@@ -58,29 +58,38 @@
     el.addEventListener('pointerleave', () => ['--rx', '--ry'].forEach(p => el.style.removeProperty(p)));
   });
 
-  // Home page: dishes move at different depths with the mouse and scrolling.
+  // Home page: every dish moves along one place, so the dish on the right becomes the centre dish.
+  // Places: 0 centre, 1 and 2 right, 3 and 4 out of sight, 5 and 6 left. style.css sets where each one is.
   const hero = document.querySelector('.hero');
-  const closing = document.querySelector('.closing');
-  if (hero) {
-    hero.addEventListener('pointermove', e => {
-      if (e.pointerType !== 'mouse' || still()) return;
-      const r = hero.getBoundingClientRect();
-      hero.style.setProperty('--px', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3));
-      hero.style.setProperty('--py', ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3));
-    });
-    hero.addEventListener('pointerleave', () => ['--px', '--py'].forEach(p => hero.style.removeProperty(p)));
+  const items = $$('.showcase .item');
+  if (items.length) {
+    const slot = el => Number(el.dataset.slot);
+    let busy = false;
+    const next = async () => {
+      if (busy || still() || document.hidden || hero.classList.contains('away')) return;
+      busy = true;
+      // Wait for the next pictures, so a dish never appears blank.
+      const coming = items.filter(el => [1, 3].includes(slot(el))).map(el => el.querySelector('img').decode());
+      const ready = (await Promise.allSettled(coming)).every(r => r.status === 'fulfilled');
+      busy = false;
+      if (!ready || still()) return;
+      items.forEach(el => { el.dataset.slot = (slot(el) + items.length - 1) % items.length; });
+    };
+    // Start as soon as the page has loaded. Each move takes 1 second (set in style.css), then the dishes rest for 2 seconds.
+    const start = () => { next(); setInterval(next, 3000); };
+    if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
   }
+
+  // Dishes beside the closing message move with scrolling.
+  const closing = document.querySelector('.closing');
   let queued = false;
   const onScroll = () => {
     queued = false;
-    if (still()) return;
-    if (hero) hero.style.setProperty('--s', clamp(scrollY / hero.offsetHeight, 0, 1).toFixed(3));
-    if (closing) {
-      const r = closing.getBoundingClientRect();
-      closing.style.setProperty('--p', clamp((r.top + r.height / 2 - innerHeight / 2) / innerHeight, -1, 1).toFixed(3));
-    }
+    if (still() || !closing) return;
+    const r = closing.getBoundingClientRect();
+    closing.style.setProperty('--p', clamp((r.top + r.height / 2 - innerHeight / 2) / innerHeight, -1, 1).toFixed(3));
   };
-  if (hero || closing) {
+  if (closing) {
     addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(onScroll); } }, { passive: true });
     onScroll();
   }
@@ -90,7 +99,6 @@
   const reset = () => {
     $$('.rise').forEach(show);
     $$('.tilt').forEach(el => ['--rx', '--ry'].forEach(p => el.style.removeProperty(p)));
-    if (hero) ['--px', '--py', '--s'].forEach(p => hero.style.removeProperty(p));
     if (closing) closing.style.removeProperty('--p');
   };
   buttons.forEach(b => {

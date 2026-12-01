@@ -30,12 +30,12 @@ export const business = {
 };
 
 export const categories = [
-  { id: 'veg', name: 'Veg meals', text: 'Homely meals, full of nutrition and taste.', image: 'cutouts/veg-thali.webp' },
+  { id: 'veg', name: 'Veg meals', text: 'Homely meals, full of nutrition and taste.', image: 'cutouts/veg-meal.webp' },
   { id: 'nonveg', name: 'Non-veg meals', text: 'Delicious meals, cooked with care.', image: 'cutouts/nonveg-meal.webp' },
   { id: 'snacks', name: 'Snacks', text: 'Tasty bites for your evening hunger.', image: 'cutouts/samosa.webp' },
   { id: 'salads', name: 'Salads', text: 'Fresh, healthy and crunchy.', image: 'cutouts/garden-salad.webp' },
-  { id: 'pickles', name: 'Pickles', text: 'Traditional, homemade and authentic.', image: 'cutouts/lemon-pickle.webp' },
-  { id: 'sweets', name: 'Sweets', text: 'Homemade for your sweet moments.', image: 'cutouts/besan-laddu.webp' },
+  { id: 'pickles', name: 'Pickles', text: 'Traditional, homemade and authentic.', image: 'cutouts/chilli-pickle.webp' },
+  { id: 'sweets', name: 'Sweets', text: 'Homemade for your sweet moments.', image: 'cutouts/coconut-laddu-plate.webp' },
 ];
 
 // Category images have transparent backgrounds (cutouts folder).
@@ -77,7 +77,7 @@ export const featured = ['masala-dosa', 'chicken-curry', 'medu-vada'];
 // Home page gallery: [photo, description]. The first photo is the large one.
 export const gallery = [
   ['photos/banana-leaf-meal.webp', 'Rice, papad and side dishes on a banana leaf'],
-  ['photos/samosa.webp', 'Samosas with two chutneys and green chillies'],
+  ['photos/samosa.webp', 'Samosas with a green chilli and pomegranate seeds'],
   ['photos/gulab-jamun.webp', 'A bowl of gulab jamun'],
   ['photos/kosambari.webp', 'Cucumber kosambari in a steel bowl'],
   ['photos/egg-curry.webp', 'Egg curry in a small pan'],

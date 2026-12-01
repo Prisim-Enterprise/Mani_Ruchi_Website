@@ -89,7 +89,7 @@ const hero = (name, cls) => img(`cutouts/${name}.webp`, '', cls, [800, 800], fal
 const scene = (name, alt) => img(`photos/${name}.webp`, alt, 'scene');
 // Links in this file use page file names. page() turns them into clean addresses, for example menu.html#veg becomes /menu#veg.
 const address = file => `/${file.replace(/(^index)?\.html$/, '')}`;
-const nav = [['menu.html', 'Menu'], ['chefs.html', 'Our chefs'], ['join.html', 'Become a chef'], ['about.html', 'About']];
+const nav = [['index.html', 'Home'], ['menu.html', 'Menu'], ['chefs.html', 'Our chefs'], ['join.html', 'Become a chef'], ['about.html', 'About']];
 const legalLinks = [...policies.map(p => [p.file, p.name]), ['credits.html', 'Photo credits']];
 const year = new Date().getFullYear();
 const years = year > b.copyrightYear ? `${b.copyrightYear}–${year}` : b.copyrightYear;

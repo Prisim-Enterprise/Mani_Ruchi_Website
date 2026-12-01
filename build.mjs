@@ -87,6 +87,8 @@ const responsive = (file, cls) => srcset(file) ? ` srcset="${srcset(file)}" size
 const img = (file, alt = '', cls = '', [w, h] = file.startsWith('photos/') ? [1080, 900] : [800, 800], lazy = true) => `<img src="assets/img/${esc(file)}"${responsive(file, cls)} alt="${esc(alt)}" width="${w}" height="${h}"${cls ? ` class="${cls}"` : ''}${lazy ? ' loading="lazy"' : ''}>`;
 const hero = (name, cls) => img(`cutouts/${name}.webp`, '', cls, [800, 800], false);
 const scene = (name, alt) => img(`photos/${name}.webp`, alt, 'scene');
+// Links in this file use page file names. page() turns them into clean addresses, for example menu.html#veg becomes /menu#veg.
+const address = file => `/${file.replace(/(^index)?\.html$/, '')}`;
 const nav = [['menu.html', 'Menu'], ['chefs.html', 'Our chefs'], ['join.html', 'Become a chef'], ['about.html', 'About']];
 const legalLinks = [...policies.map(p => [p.file, p.name]), ['credits.html', 'Photo credits']];
 const year = new Date().getFullYear();
@@ -122,7 +124,7 @@ const ingredients = `${hero('chilli', 'float b1')}${hero('tomato', 'float b2')}$
 function page(file, title, desc, main, end = '') {
   const notFound = file === '404.html';
   if (floatingPages.includes(file)) main = main.replace(/<section class="pagehead[^>]*>/, tag => tag + ingredients);
-  const url = origin && !notFound ? `${origin}/${file === 'index.html' ? '' : file}` : '';
+  const url = origin && !notFound ? `${origin}${address(file)}` : '';
   if (url) indexed.push(url);
   const ld = {
     '@context': 'https://schema.org', '@type': 'Organization', name: b.name, alternateName: b.kannada,
@@ -186,10 +188,11 @@ ${motionButton('motionlink')}
 </body>
 </html>
 `;
-  // The 404 page can appear at any address, so its links must start from the top of the site.
-  writeFileSync(new URL(file, out), notFound
-    ? html.replace(/(href|src)="(?!https?:|tel:|mailto:|#|\/)/g, '$1="/').replace(/(srcset="|, )assets\//g, '$1/assets/')
-    : html);
+  // Links never show file names. They start from the top of the site, because the 404 page can appear at any address.
+  writeFileSync(new URL(file, out), html
+    .replace(/href="([\w-]+\.html)(#[^"]*)?"/g, (_, name, hash = '') => `href="${address(name)}${hash}"`)
+    .replace(/(href|src)="(?=assets\/)/g, '$1="/')
+    .replace(/(srcset="|, )assets\//g, '$1/assets/'));
 }
 
 const chefSteps = [

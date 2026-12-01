@@ -1,6 +1,6 @@
 # Mani Ruchi website
 
-Open `site/index.html` in a browser to view the website.
+To view the website on your computer, run `npm start` and open http://localhost:3000. Opening the files in `site/` directly will not work, because links use clean addresses such as `/menu`.
 
 ## Change the content
 1. Edit business details, areas, categories, dishes, prices, chefs and FAQs in `content.mjs`. The legal policies are in `policies.mjs`, and other page text is in `build.mjs`.
@@ -31,12 +31,12 @@ Except for the gulab jamun photo, the current photos are licensed stock photos, 
 - Decide the cancellation charges, refund times, how long details are kept, and who handles complaints and privacy requests. Make sure the team can do everything the policies promise.
 - Have the business and a lawyer review `policies.mjs`. Then set `policiesApproved: true` and add `policyDate`.
 - The live build checks that the required fields are filled in. It cannot check that they are correct or that every law is being followed.
-- Add your domain as `siteUrl` in `content.mjs`. If it is blank, builds on Vercel use the project's production domain (turn on "Enable access to System Environment Variables" in the project settings), but a live build on your computer will stop.
+- Check that `siteUrl` in `content.mjs` is still the main domain. It is `https://www.maniruchi.com`, because Vercel sends `maniruchi.com` there. If you change the main domain in Vercel, change `siteUrl` too.
 - Set `preview: false` in `content.mjs`, then run `npm run build`.
 - On a phone, check the menu filters, call links and Instagram links.
 
 ## Put it on Vercel
-`vercel.json` sets the build command, the `public` folder and the security headers. Each build copies the finished site from `site/` to `public/`, which is what Vercel publishes. Do not edit `public/`. Leave the Root Directory blank.
+`vercel.json` sets the build command, the `public` folder, the clean addresses and the security headers. Page addresses do not show `.html`, and old `.html` links are sent to the clean address. Each build copies the finished site from `site/` to `public/`, which is what Vercel publishes. Do not edit `public/`. Leave the Root Directory blank.
 
 - **Preview:** run `vercel deploy --environment=preview`, or push to a Git branch that is not the production branch. Turn on Deployment Protection to limit who can open it.
 - **Live:** run `vercel deploy --prod`, or push to the production branch. While `preview: true` is set, production shows the full website with its sample menu and draft policy notices, and asks search engines not to list it. This is not the full launch. Complete everything above, then set `preview: false`.
@@ -44,4 +44,4 @@ Except for the gulab jamun photo, the current photos are licensed stock photos, 
 - If you add analytics, outside images or other outside services, update the `Content-Security-Policy` in `vercel.json` and the Privacy policy.
 - Use a paid Vercel plan. The terms limit the free Hobby plan to personal or non-commercial use.
 
-On another web host, upload only the contents of the `site/` folder, and set the same security headers and the `404.html` page there.
+On another web host, upload only the contents of the `site/` folder, and set the same clean addresses, security headers and `404.html` page there.

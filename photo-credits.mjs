@@ -10,31 +10,7 @@ export const credits = [
     "source": "https://wordpress.org/photos/photo/97665fa48f/"
   },
   {
-    "shows": "Veg thali",
-    "title": "South Indian Thali @ Sangeetha @ Paris (35221855495)",
-    "by": "Guilhem Vellut from Paris, France",
-    "licence": "CC BY 2.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:South_Indian_Thali_@_Sangeetha_@_Paris_(35221855495).jpg"
-  },
-  {
-    "shows": "Veg meal",
-    "title": "Onam Sadhya - Grand Traditional Vegetarian Feast Served On A Banana Leaf - WikiConference India 2026 - Kochi 2026-09-04 03499",
-    "by": "Gangulybiswarup",
-    "licence": "CC BY 4.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Onam_Sadhya_-_Grand_Traditional_Vegetarian_Feast_Served_On_A_Banana_Leaf_-_WikiConference_India_2026_-_Kochi_2026-09-04_03499.jpg"
-  },
-  {
-    "shows": "Idli sambar",
-    "title": "Breakfast idli sambar",
-    "by": "PrasanthR",
-    "licence": "CC0",
-    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source": "https://commons.wikimedia.org/wiki/File:Breakfast_idli_sambar.jpg"
-  },
-  {
-    "shows": "Masala dosa",
+    "shows": "Masala dosa on a steel plate",
     "title": "A crispy masala dosa served on a silver plate with coconut chutney and a bowl of sambar on the side.",
     "by": "Dulcea Suresha",
     "licence": "CC0 1.0",
@@ -42,15 +18,7 @@ export const credits = [
     "source": "https://wordpress.org/photos/photo/31368b6acb/"
   },
   {
-    "shows": "Chicken biryani",
-    "title": "A decorated bowl of Chicken biryani. It’s a mixture of rice, chicken, ghee and other ingredients. It is popular in Nepal, India and Bangladesh.",
-    "by": "KafleG",
-    "licence": "CC0 1.0",
-    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "source": "https://wordpress.org/photos/photo/6658537c31/"
-  },
-  {
-    "shows": "Chicken curry",
+    "shows": "Chicken curry in a white bowl",
     "title": "South Indian Chicken curry",
     "by": "Bluemantis07",
     "licence": "CC BY 4.0",
@@ -64,30 +32,6 @@ export const credits = [
     "licence": "CC BY 2.0",
     "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Spicy_Egg_Curry_(15727271078).jpg"
-  },
-  {
-    "shows": "Medu vada",
-    "title": "Medu Vada with chutnies",
-    "by": "Ravi Talwar",
-    "licence": "CC BY 2.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Medu_Vada_with_chutnies.jpg"
-  },
-  {
-    "shows": "Samosa",
-    "title": "Two crispy golden samosas served on a white plate with green chilies and two small bowls of green chutney and red tamarind sauce, placed on a wooden table.",
-    "by": "Shitalben Parmar",
-    "licence": "CC0 1.0",
-    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "source": "https://wordpress.org/photos/photo/573688d195/"
-  },
-  {
-    "shows": "Onion pakoda",
-    "title": "Freshly fried crispy onion pakodas are placed on a paper towel to remove excess oil. This popular South Indian tea-time snack shows rich texture and color, photographed in Kozhikode, Kerala, India.",
-    "by": "Bigul Malayi",
-    "licence": "CC0 1.0",
-    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "source": "https://wordpress.org/photos/photo/64869b43c2/"
   },
   {
     "shows": "Garden salad",
@@ -104,22 +48,6 @@ export const credits = [
     "licence": "Public domain",
     "licenceUrl": "",
     "source": "https://commons.wikimedia.org/wiki/File:Cucumber_kosambri.jpg"
-  },
-  {
-    "shows": "Moong sprouts",
-    "title": "Young mung bean sprouts",
-    "by": "pics_pd",
-    "licence": "CC0",
-    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source": "https://commons.wikimedia.org/wiki/File:Young_mung_bean_sprouts.jpg"
-  },
-  {
-    "shows": "Mango pickle",
-    "title": "Mango Pickle Home Made Style",
-    "by": "Miansari66",
-    "licence": "CC0",
-    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source": "https://commons.wikimedia.org/wiki/File:Mango_Pickle_Home_Made_Style.JPG"
   },
   {
     "shows": "Lemon pickle",
@@ -146,7 +74,7 @@ export const credits = [
     "source": "https://commons.wikimedia.org/wiki/File:Besan_Laddoo_Sweets_India_cropped.jpg"
   },
   {
-    "shows": "Coconut laddu",
+    "shows": "Coconut laddus on a plate",
     "title": "Coconut ladoo 9-12-2026 (11 of 26)",
     "by": "Wheeler Cowperthwaite",
     "licence": "CC BY 2.0",
@@ -154,39 +82,7 @@ export const credits = [
     "source": "https://commons.wikimedia.org/wiki/File:Coconut_ladoo_9-12-2026_(11_of_26).jpg"
   },
   {
-    "shows": "Gulab jamun",
-    "title": "Gulab jamun",
-    "by": "",
-    "licence": "CC0 1.0",
-    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "source": "https://www.rawpixel.com/image/6036467/gulab-jamun-free-public-domain-cc0-photo"
-  },
-  {
-    "shows": "Spice box",
-    "title": "Indianspicesherbs",
-    "by": "warriorgrrl",
-    "licence": "CC BY 2.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Indianspicesherbs.jpg"
-  },
-  {
-    "shows": "Spices",
-    "title": "Indian Spices (49696133942)",
-    "by": "Ajay Suresh from New York, NY, USA",
-    "licence": "CC BY 2.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Indian_Spices_(49696133942).jpg"
-  },
-  {
-    "shows": "Banana leaf meal",
-    "title": "A traditional Kerala meal served on a fresh banana leaf looks simple, healthy, and colorful. The variety of side dishes adds authenticity and homely appeal to the image. Captured at Kollengode, Palakkad.",
-    "by": "Bigul Malayi",
-    "licence": "CC0 1.0",
-    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "source": "https://wordpress.org/photos/photo/4706a1b013/"
-  },
-  {
-    "shows": "Hyderabadi biryani",
+    "shows": "Hyderabadi biryani (picture for shared links)",
     "title": "Hyderabadi Dum Ki Biryani",
     "by": "Miansari66",
     "licence": "CC0",
@@ -216,5 +112,157 @@ export const credits = [
     "licence": "CC BY 2.0 de",
     "licenceUrl": "https://creativecommons.org/licenses/by/2.0/de/deed.en",
     "source": "https://commons.wikimedia.org/wiki/File:Murraya_koenigii_leaves_-_curry_leaves.jpg"
+  },
+  {
+    "shows": "Veg meal",
+    "title": "Sadya Dish on Banana Leaf",
+    "by": "Saveurs Secretes",
+    "licence": "Pexels License",
+    "licenceUrl": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/sadya-dish-on-banana-leaf-5410418/"
+  },
+  {
+    "shows": "Idli sambar",
+    "title": "Traditional Indian Breakfast Dish",
+    "by": "Saveurs Secretes",
+    "licence": "Pexels License",
+    "licenceUrl": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/traditional-indian-breakfast-dish-14831540/"
+  },
+  {
+    "shows": "Masala dosa with potato filling",
+    "title": "Close up of Food",
+    "by": "Saveurs Secretes",
+    "licence": "Pexels License",
+    "licenceUrl": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/close-up-of-food-12392915/"
+  },
+  {
+    "shows": "Chicken biryani",
+    "title": "Delicious Indian Chicken Biryani with Spicy Curry",
+    "by": "Kunal Lakhotia",
+    "licence": "Pexels License",
+    "licenceUrl": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/delicious-indian-chicken-biryani-with-spicy-curry-28674660/"
+  },
+  {
+    "shows": "Chicken curry in a copper bowl",
+    "title": "A Bowl of Curry on a Wooden Surface",
+    "by": "Alberta Studios",
+    "licence": "Pexels License",
+    "licenceUrl": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/a-bowl-of-curry-on-a-wooden-surface-10445627/"
+  },
+  {
+    "shows": "Medu vada",
+    "title": "Sauces and Meal on Plate",
+    "by": "Jack Baghel",
+    "licence": "Pexels License",
+    "licenceUrl": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/sauces-and-meal-on-plate-20422132/"
+  },
+  {
+    "shows": "Samosas with green chilli",
+    "title": "Samosas with green chili and pomegranate",
+    "by": "kabir cheema",
+    "licence": "Unsplash License",
+    "licenceUrl": "https://unsplash.com/license",
+    "source": "https://unsplash.com/photos/samosas-with-green-chili-and-pomegranate-8T9AVksyt7s"
+  },
+  {
+    "shows": "Samosas on a white plate",
+    "title": "Crunchy Samosa over a Ceramic Plate",
+    "by": "I Own My Food Art",
+    "licence": "Pexels License",
+    "licenceUrl": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/crunchy-samosa-over-a-ceramic-plate-9027521/"
+  },
+  {
+    "shows": "Onion pakoda",
+    "title": "Snacks and Milkshakes on Table",
+    "by": "Saveurs Secretes",
+    "licence": "Pexels License",
+    "licenceUrl": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/snacks-and-milkshakes-on-table-13220364/"
+  },
+  {
+    "shows": "Moong sprouts",
+    "title": "Close-up of Fresh Mung Bean Sprouts",
+    "by": "L. Lum",
+    "licence": "Pexels License",
+    "licenceUrl": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/close-up-of-fresh-mung-bean-sprouts-38863333/"
+  },
+  {
+    "shows": "Mango pickle",
+    "title": "Glass Jar With Red Liquid on Wooden Table",
+    "by": "Saveurs Secretes",
+    "licence": "Pexels License",
+    "licenceUrl": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/glass-jar-with-red-liquid-on-wooden-table-9164642/"
+  },
+  {
+    "shows": "Chilli pickle",
+    "title": "Close-Up Shot of Spicy and Tasty Food",
+    "by": "Maksudur Rahman",
+    "licence": "Pexels License",
+    "licenceUrl": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/close-up-shot-of-spicy-and-tasty-food-13724203/"
+  },
+  {
+    "shows": "Coconut laddus in coconut shells",
+    "title": "Delicious Coconut Laddu Desserts in Halved Shells",
+    "by": "Masuma Rahaman",
+    "licence": "Pexels License",
+    "licenceUrl": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/delicious-coconut-laddu-desserts-in-halved-shells-34153203/"
+  },
+  {
+    "shows": "Spice bowls",
+    "title": "Vibrant Assortment of Indian Spice Powders",
+    "by": "Kamakshi",
+    "licence": "Pexels License",
+    "licenceUrl": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/vibrant-assortment-of-indian-spice-powders-31280796/"
+  },
+  {
+    "shows": "Spices",
+    "title": "Assorted Cooking Spices",
+    "by": "Shantanu Pal",
+    "licence": "Pexels License",
+    "licenceUrl": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/assorted-cooking-spices-2802527/"
+  },
+  {
+    "shows": "Banana leaf meal",
+    "title": "Traditional South Indian meal on leaf",
+    "by": "Saktheeswaran Govindarajan",
+    "licence": "Unsplash License",
+    "licenceUrl": "https://unsplash.com/license",
+    "source": "https://unsplash.com/photos/traditional-south-indian-meal-on-leaf-yCIcDyKm440"
+  },
+  {
+    "shows": "Biryani in a pan",
+    "title": "Biryani in Close-Up Photography",
+    "by": "Saveurs Secretes",
+    "licence": "Pexels License",
+    "licenceUrl": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/biryani-in-close-up-photography-5410401/"
+  },
+  {
+    "shows": "Paddu with chutney",
+    "title": "A plate of food",
+    "by": "Jaydeep Gajera",
+    "licence": "Unsplash License",
+    "licenceUrl": "https://unsplash.com/license",
+    "source": "https://unsplash.com/photos/a-plate-of-food-7yb08BMYhmQ"
+  },
+  {
+    "shows": "Veg meal on a brass plate (plate added by us)",
+    "title": "Assorted Food on a Banana Leaf",
+    "by": "Saveurs Secretes",
+    "licence": "Pexels License",
+    "licenceUrl": "https://www.pexels.com/license/",
+    "source": "https://www.pexels.com/photo/assorted-food-on-a-banana-leaf-9266190/"
   }
 ];

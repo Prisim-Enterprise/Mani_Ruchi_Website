@@ -1,9 +1,9 @@
 /* VOICE   occasion: warm, generous, confident
    IDEA    real home-style dishes set out on one big table
-   PICTURE three large cut-out dishes rising over a curved cream table
+   PICTURE dishes taking turns in the centre, above a cream wave
    COLOUR  deep green, rice cream, terracotta, turmeric (led by the flyer)
    TYPE    Baloo Tamma 2 (drawn for Kannada and Latin) + Anek Latin
-   LAYOUT  centred headline, dishes beneath; on phones the side dishes run off the edges */
+   LAYOUT  centred headline, dishes beneath; smaller dishes on both sides at every screen size */
 :root {
   color-scheme: light;
   --green: #0f3d2b; --green2: #1b5740; --cream: #fff6e3; --paper: #fffdf7; --ink: #17291f;
@@ -56,24 +56,33 @@ button { font-family: var(--text); }
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
 .hero { position: relative; background: var(--green); color: var(--cream); overflow: hidden; }
-.herotext { position: relative; z-index: 3; display: grid; justify-items: center; gap: 1.125rem; padding-top: clamp(1.5rem, 3vw, 2.75rem); text-align: center; }
-.herotext h1 { max-width: 15em; }
+.herotext { position: relative; z-index: 3; display: grid; justify-items: center; gap: 0.875rem; padding-top: clamp(1.25rem, 2.4vw, 2.5rem); text-align: center; }
+.herotext h1 { font-size: clamp(min(2.5rem, 11vw), 6vw, 6rem); line-height: 1; text-transform: uppercase; }
 .herotext p { max-width: 34rem; font-size: 1.1875rem; text-wrap: balance; }
 .herotext .actions { justify-content: center; }
-.spread { position: relative; height: max(17rem, 33vw); margin-top: 1.5rem; }
-.spread::before { content: ""; position: absolute; left: -15%; right: -15%; top: 46%; height: 160%; border-radius: 50% 50% 0 0 / 46% 46% 0 0; background: var(--cream); }
-.plate { position: absolute; aspect-ratio: 1; height: auto; max-width: none; filter: drop-shadow(0 1rem 1rem #06251a66); }
-.p1 { width: max(13rem, 25vw); left: -2vw; bottom: 4%; }
-.p2 { width: max(16rem, 31.5vw); left: 50%; top: 0; transform: translateX(-50%); }
-.p3 { width: max(12rem, 23vw); right: -2vw; bottom: 6%; }
-.float { position: absolute; z-index: 1; width: 7vw; height: auto; pointer-events: none; animation: bob 6s ease-in-out infinite alternate; }
-.f1 { left: 3vw; top: 12%; rotate: -20deg; }
-.f2 { left: 10vw; top: 31%; width: 4.2vw; animation-delay: -2s; }
-.f3 { right: 11vw; top: 9%; width: 4.2vw; animation-delay: -4s; }
-.f4 { right: 3vw; top: 22%; rotate: 70deg; animation-delay: -3s; }
-.f5 { left: 25.5%; bottom: 3%; width: max(4rem, 8vw); rotate: 25deg; }
-.f6 { right: 26.5%; top: 8%; width: max(2rem, 4vw); animation-delay: -1s; }
-.f7 { right: 25%; bottom: 4%; width: max(4rem, 8vw); rotate: 150deg; animation-delay: -3s; }
+.wave { position: absolute; left: 0; bottom: -1px; width: 100%; height: clamp(8rem, 19vw, 22rem); fill: var(--cream); }
+
+/* Dish display. --d is the size of the centre dish. Every dish is that size and is scaled down, so only transform and opacity change. */
+.showcase { --d: clamp(11rem, min(34vw, 50vh), 46rem); --x1: min(28.5vw, var(--d) * 1.02); --x2: min(42.5vw, var(--d) * 1.56); --y1: .13; --y2: -.16; --s1: .5; --s2: .32; position: relative; z-index: 2; height: calc(var(--d) * 1.1); margin-top: 1.75rem; }
+.item { position: absolute; top: 0; left: calc(50% - var(--d) / 2); width: var(--d); height: var(--d); transform: translate3d(var(--x, 0px), calc(var(--d) * var(--y, 0)), 0) rotate(var(--r, 0deg)) scale(var(--k, 1)); transition: transform 1s cubic-bezier(.6, 0, .2, 1), opacity .75s ease-in-out; }
+.item[data-slot="0"] { z-index: 3; }
+.item[data-slot="1"], .item[data-slot="6"] { z-index: 2; --y: var(--y1); --k: var(--s1); }
+.item[data-slot="2"], .item[data-slot="5"] { z-index: 1; --y: var(--y2); --k: var(--s2); opacity: .9; }
+.item[data-slot="3"], .item[data-slot="4"] { --y: var(--y2); --k: .16; opacity: 0; }
+.item[data-slot="1"] { --x: var(--x1); --r: 24deg; }
+.item[data-slot="2"] { --x: var(--x2); --r: 48deg; }
+.item[data-slot="3"] { --x: calc(var(--x2) + var(--d) * .3); --r: 60deg; }
+.item[data-slot="4"] { --x: calc(var(--x2) * -1 - var(--d) * .3); --r: -60deg; }
+.item[data-slot="5"] { --x: calc(var(--x2) * -1); --r: -48deg; }
+.item[data-slot="6"] { --x: calc(var(--x1) * -1); --r: -24deg; }
+.bob { position: relative; width: 100%; height: 100%; animation: bob 4.5s ease-in-out infinite alternate; }
+.item:nth-child(2n) .bob { animation-delay: -1.6s; }
+.item:nth-child(3n) .bob { animation-delay: -3.1s; }
+.bob::before { content: ""; position: absolute; inset: 3% -5% -13%; border-radius: 50%; background: radial-gradient(closest-side, #04170fb3 72%, #04170f00); }
+.star { position: relative; width: 100%; height: 100%; object-fit: contain; }
+.float { position: absolute; z-index: 1; width: 7vw; height: auto; pointer-events: none; }
+.l1 { left: 5vw; top: 13%; width: max(3rem, 6vw); rotate: 15deg; }
+.l2 { right: 5vw; top: 9%; width: max(3rem, 6vw); rotate: 130deg; animation-delay: -3s; }
 @keyframes bob { to { translate: 0 -0.75rem; } }
 .areas { background: var(--terra); color: #fff; padding-block: 1.25rem; }
 .areas .wrap { display: flex; align-items: baseline; gap: 0.75rem 2rem; flex-wrap: wrap; }
@@ -221,7 +230,6 @@ button { font-family: var(--text); }
   .head nav { display: none; position: absolute; top: var(--head); left: 0; right: 0; max-height: calc(100vh - var(--head)); max-height: calc(100dvh - var(--head)); overflow-y: auto; overscroll-behavior: contain; padding: 0.75rem max(var(--gutter), env(safe-area-inset-right, 0px)) 1.5rem max(var(--gutter), env(safe-area-inset-left, 0px)); background: var(--green); border-top: 1px solid #ffffff33; }
   .head nav.open { display: grid; gap: 0.25rem 1.5rem; }
   .head nav a { font-size: 1.25rem; }
-  .f1, .f2, .f3, .f4 { display: none; }
   .closing .wrap { min-height: 0; padding-block: 3.5rem min(15rem, 52vw); }
   .side { top: auto; bottom: -2rem; width: min(15rem, 52vw); translate: none; }
   .areas ul { flex: none; width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -236,6 +244,8 @@ button { font-family: var(--text); }
 @media (max-width: 45em) {
   .title, .split { grid-template-columns: minmax(0, 1fr); }
   .herotext p { font-size: 1.125rem; }
+  .showcase { --d: min(56vw, 60vh); --x1: 38vw; --x2: 41vw; --y1: .3; --y2: -.3; --s1: .36; --s2: .26; margin-top: 1.5rem; }
+  .l1, .l2 { display: none; }
   .features { grid-template-columns: minmax(0, 1fr); }
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
   .gallery img:first-child { grid-row: auto; grid-column: 1 / -1; }
@@ -259,14 +269,6 @@ button { font-family: var(--text); }
   .cat p { font-size: 0.9375rem; line-height: 1.3; }
   .cat img { width: 8.25rem; height: 8.25rem; margin: 0 -1.5rem -1.25rem auto; }
   .hero .btn { padding-inline: 1.125rem; }
-  .spread { height: 72vw; margin-top: 1.25rem; }
-  .p1 { width: 50vw; left: -21vw; bottom: 3%; }
-  .p2 { width: 66vw; }
-  .p3 { width: 46vw; right: -19vw; bottom: 5%; }
-  .f5, .f7 { width: 15vw; bottom: 0; }
-  .f5 { left: 14%; }
-  .f7 { right: 13%; }
-  .f6 { right: 8%; top: 10%; width: 9vw; }
   .slip { padding: 1.25rem; }
 }
 
@@ -333,47 +335,25 @@ button { font-family: var(--text); }
 .dish .pic { transition: transform .45s ease-out; }
 .dish .dishtext { position: relative; background: var(--paper); }
 
-/* Home page: dishes at different depths. --px and --py follow the mouse, and --s follows scrolling. */
-.spread { perspective: 62rem; }
-.plate { transition: transform .35s ease-out; will-change: transform; }
-.p1 { animation: serve 1.2s cubic-bezier(.2, .8, .25, 1) backwards, sway 9s ease-in-out 1.2s infinite alternate; transform: translate3d(calc(var(--px, 0) * -.8rem - var(--s, 0) * 4rem), calc(var(--py, 0) * -.4rem), 0) rotateX(calc(var(--py, 0) * -9deg)) rotateY(calc(var(--px, 0) * 12deg)) rotate(calc(var(--s, 0) * -30deg)); }
-.p3 { animation: serve 1.2s cubic-bezier(.2, .8, .25, 1) .1s backwards, sway 8s ease-in-out 1.3s infinite alternate-reverse; transform: translate3d(calc(var(--px, 0) * -.8rem + var(--s, 0) * 4rem), calc(var(--py, 0) * -.4rem), 0) rotateX(calc(var(--py, 0) * -9deg)) rotateY(calc(var(--px, 0) * 12deg)) rotate(calc(var(--s, 0) * 30deg)); }
-.p2 { animation: serve 1.2s cubic-bezier(.2, .8, .25, 1) .2s backwards, sway 11s ease-in-out 1.4s infinite alternate; transform: translateX(-50%) translate3d(calc(var(--px, 0) * 1.5rem), calc(var(--py, 0) * .6rem), calc(var(--s, 0) * 5rem)) rotateX(calc(var(--py, 0) * -12deg)) rotateY(calc(var(--px, 0) * 15deg)) rotate(calc(var(--s, 0) * 45deg)); }
-@keyframes sway { from { rotate: 0deg; } to { rotate: 7deg; } }
+/* Floating ingredients. */
 .float { animation: bob 6s ease-in-out infinite alternate, tumble 8s ease-in-out infinite alternate; }
 @keyframes tumble {
   from { transform: perspective(20rem) rotateX(-28deg) rotateY(-32deg); }
   to { transform: perspective(20rem) rotateX(28deg) rotateY(32deg); }
 }
 
-/* Steam above the biryani. */
-.steam { position: absolute; z-index: 2; left: 50%; top: -6%; width: max(8rem, 15vw); height: 60%; translate: -50% 0; pointer-events: none; }
-.steam i { position: absolute; bottom: 0; left: 12%; width: 24%; height: 70%; border-radius: 50%; background: radial-gradient(closest-side, #ffffff80, #fff0); filter: blur(.5rem); opacity: 0; animation: steam 5s ease-out infinite; }
-.steam i:nth-child(2) { left: 40%; animation-delay: -1.7s; }
-.steam i:nth-child(3) { left: 66%; animation-delay: -3.4s; }
-@keyframes steam {
-  from { opacity: 0; transform: translateY(30%) scale(.7, .6); }
-  35% { opacity: .75; }
-  to { opacity: 0; transform: translate(.75rem, -60%) scale(1.5, 1.3) rotate(8deg); }
-}
-
-/* A turning table of food. */
-.turntable { --size: clamp(6.5rem, 17vw, 15rem); --radius: clamp(6.5rem, 24vw, 21rem); overflow: hidden; }
-.turntable .title { margin-bottom: 0; }
-.stage { display: grid; place-items: center; height: clamp(16rem, 42vw, 37rem); perspective: 75rem; }
-.table, .ring, .spot { position: relative; width: var(--size); height: var(--size); transform-style: preserve-3d; }
-.table { transform: translateY(calc(var(--size) * -.2)) rotateX(-15deg); }
-.ring { animation: turn 32s linear infinite; }
-.spot { position: absolute; inset: 0; transform: rotateY(calc(var(--i) * 60deg)) translateZ(var(--radius)); }
-.spot:nth-child(1) { --i: 0; } .spot:nth-child(2) { --i: 1; } .spot:nth-child(3) { --i: 2; }
-.spot:nth-child(4) { --i: 3; } .spot:nth-child(5) { --i: 4; } .spot:nth-child(6) { --i: 5; }
-.spot img { width: 100%; height: 100%; object-fit: contain; transform: rotateY(calc(var(--i) * -60deg)); filter: drop-shadow(0 .75rem .6rem #00000073); animation: face 32s linear infinite; }
-.disc { position: absolute; left: 50%; top: calc(100% + var(--size) * .07); width: calc(var(--radius) * 2 + var(--size) * .7); aspect-ratio: 1; border: .5rem solid var(--turmeric); border-radius: 50%; background: radial-gradient(circle, #d9682f 0 18%, var(--terra) 19% 62%, var(--terra2) 63%); transform: translate(-50%, -50%) rotateX(90deg); }
-@keyframes turn { to { transform: rotateY(-360deg); } }
-@keyframes face {
-  from { transform: rotateY(calc(var(--i) * -60deg)); }
-  to { transform: rotateY(calc(var(--i) * -60deg + 360deg)); }
-}
+/* A round table seen from above. The table and its dishes turn together. The light on top and the shadow below stay still. */
+@media (min-width: 45.01em) { .tablesplit { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); } }
+.turntable { position: relative; overflow: hidden; width: 100%; max-width: 40rem; aspect-ratio: 1; margin-inline: auto; border-radius: 50%; box-shadow: 0 1.75rem 3rem #03150d8c; }
+.turntable::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 30% 22%, #ffffff2e, #fff0 45%), radial-gradient(circle at 40% 35%, #3a240a00 55%, #3a240a38); pointer-events: none; }
+.tabletop { position: absolute; inset: 0; animation: turn 100s linear infinite; }
+.tabletop svg { display: block; width: 100%; height: 100%; }
+.seat { position: absolute; inset: 0; transform: rotate(calc(var(--i, 0) * 60deg)); }
+.seat:nth-of-type(2) { --i: 1; } .seat:nth-of-type(3) { --i: 2; } .seat:nth-of-type(4) { --i: 3; }
+.seat:nth-of-type(5) { --i: 4; } .seat:nth-of-type(6) { --i: 5; }
+.served { position: absolute; left: 36.5%; top: 4.5%; width: 27%; height: auto; border-radius: 50%; box-shadow: 0 0 1rem .125rem #3a240a80; }
+.served.middle { left: 32.5%; top: 32.5%; width: 35%; }
+@keyframes turn { to { transform: rotate(360deg); } }
 
 /* Dishes beside the closing message roll as you scroll. */
 .side { transition: transform .3s ease-out; }
@@ -400,13 +380,12 @@ button { font-family: var(--text); }
 }
 
 /* Pause looping movement off screen, or when a visitor selects Pause animations. */
-.away :is(.plate, .float, .steam i, .ring, .spot img), .still :is(.plate, .float, .steam i, .ring, .spot img) { animation-play-state: paused; }
-.still .steam { display: none; }
+.away :is(.bob, .float, .tabletop), .still :is(.bob, .float, .tabletop) { animation-play-state: paused; }
 .still .tilt { transform: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .rise { opacity: 1; }
-  .steam, [data-motion] { display: none; }
+  [data-motion] { display: none; }
 }
 @media print { .rise { opacity: 1; } }

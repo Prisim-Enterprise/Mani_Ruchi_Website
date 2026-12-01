@@ -282,7 +282,7 @@ page('about.html', 'About and contact | Mani Ruchi',
 page('credits.html', 'Photo credits | Mani Ruchi', 'Sources, photographers and licences for the photos on the Mani Ruchi website.', `
 <section class="pagehead"><div class="wrap title"><h1>Photo credits</h1><p>Thank you to these photographers. Their photos illustrate types of food and are not photos of Mani Ruchi food.</p></div></section>
 <section class="band"><div class="wrap"><p class="lead">We cropped, resized and adjusted the colours of these photos, and removed some backgrounds. The photographers do not endorse Mani Ruchi.</p>
-<ul class="credits">${credits.map(p => `<li><h2>${esc(p.shows)}</h2><p>${p.by ? `Photo by ${esc(p.by)}. ` : ''}Source: <a href="${esc(p.source)}">${esc(p.title)}</a></p><p>Licence: ${p.licenceUrl ? `<a href="${esc(p.licenceUrl)}">${esc(p.licence)}</a>` : esc(p.licence)}</p></li>`).join('')}</ul></div></section>`);
+<ul class="credits">${credits.map(p => `<li><h2>${esc(p.shows)}</h2>${!p.source ? '<p>This photo was supplied to Mani Ruchi. We do not know who took it or its licence.</p><p>Is it yours? <a href="about.html#contact">Contact us</a> so we can credit you or remove it.</p>' : `<p>${p.by ? `Photo by ${esc(p.by)}. ` : ''}Source: <a href="${esc(p.source)}">${esc(p.title)}</a></p><p>Licence: ${p.licenceUrl ? `<a href="${esc(p.licenceUrl)}">${esc(p.licence)}</a>` : esc(p.licence)}</p>`}</li>`).join('')}</ul></div></section>`);
 
 const contactBlock = `<section><h2>Contact us</h2>
 ${b.legalName || b.address ? `<p>${[b.legalName, b.address].filter(Boolean).map(esc).join(', ')}</p>` : ''}

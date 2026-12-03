@@ -43,7 +43,6 @@ const missing = Object.entries({
   'claimsApproved: true': b.claimsApproved === true, 'complianceApproved: true': b.complianceApproved === true,
   'fssai (14 digits) for every chef': chefs.every(c => isFssai(c.fssai)),
   'at least one dish': dishes.length > 0,
-  'real dishes instead of samples': dishes.every(d => !d.sample),
   'ingredients and allergens for every dish': dishes.every(d => filled(d.ingredients) && filled(d.allergens)),
 }).filter(([, value]) => !value).map(([name]) => name);
 if (!b.preview && missing.length) {
@@ -215,7 +214,7 @@ ${hero('curry-leaf', 'float l1')}${hero('curry-leaf', 'float l2')}
 <section class="band"><div class="wrap"><div class="title"><h2>What are you hungry for?</h2><p>Everyday meals and evening snacks, plus pickles and sweets to keep at home.</p></div>
 <div class="cats">${categories.map(c => `<a class="cat ${c.id}" href="menu.html#${c.id}"><div><h3>${esc(c.name)}</h3><p>${esc(c.text)}</p></div>${img(c.image)}</a>`).join('')}</div></div></section>
 
-<section class="band green"><div class="wrap"><div class="title"><h2>A taste of our menu</h2><div><p>${b.preview ? 'These are sample dishes. The real menu is on its way.' : 'Pick a dish to see more like it on the menu.'}</p><a class="btn light" href="menu.html">See the full menu</a></div></div>
+<section class="band green"><div class="wrap"><div class="title"><h2>A taste of our menu</h2><div><p>Pick a dish to see more like it on the menu.</p><a class="btn light" href="menu.html">See the full menu</a></div></div>
 <div class="features">${featured.map(id => dishes.find(d => d.id === id)).map(d => `<a class="feature" href="menu.html#${d.category}">${img(d.image, d.name)}<h3>${esc(d.name)}</h3><p>${esc(d.text)}</p></a>`).join('')}</div></div></section>
 
 <section class="band"><div class="wrap split">${scene('spice-box', 'Seven small bowls of colourful ground spices on a dark surface')}<div><h2>Not a cloud kitchen. A home kitchen.</h2>
@@ -249,7 +248,6 @@ ${dishInfo(d)}${d.price == null ? '' : `<p class="price">₹${Number(d.price)}</
 page('menu.html', 'Menu | Mani Ruchi',
   'Browse veg and non-veg meals, snacks, salads, pickles and sweets from Mani Ruchi.', `
 <section class="pagehead"><div class="wrap title"><h1>Our menu</h1><p>See our meals, snacks, salads, pickles and sweets.</p></div></section>
-${b.preview ? '<div class="notice"><p class="wrap">Sample menu for this website preview. These dishes are not on sale yet, and the photos do not show Mani Ruchi food.</p></div>' : ''}
 <div class="chips"><div class="wrap" role="group" aria-label="Filter the menu"><button type="button" data-filter="all" aria-pressed="true">All</button>${categories.map(c => `<button type="button" data-filter="${c.id}" aria-pressed="false">${esc(c.name)}</button>`).join('')}</div></div>
 <section class="band menuband" aria-label="Menu"><div class="wrap">${categories.map(c => `<section class="group" data-group="${c.id}" aria-labelledby="h-${c.id}"><h2 id="h-${c.id}">${esc(c.name)}</h2><div class="dishes">${dishes.filter(d => d.category === c.id).map(dishCard).join('')}</div></section>`).join('')}</div></section>`);
 

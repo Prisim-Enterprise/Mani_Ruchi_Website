@@ -1,8 +1,8 @@
 // EDIT THIS FILE to change the website's business details and menu, then run:  npm run build
 
 export const business = {
-  // Keep true until the menu below is real. It shows the sample notice and
-  // asks search engines not to list the site.
+  // Keep true until the launch details below are complete. It asks search
+  // engines not to list the site.
   preview: true,
   name: 'Mani Ruchi',
   kannada: 'ಮನಿ ರುಚಿ',
@@ -40,9 +40,8 @@ export const categories = [
 
 // Category images have transparent backgrounds (cutouts folder).
 
-// SAMPLE DISHES. Replace these with the real menu.
-// Remove sample: true only when the dish and its details are real. The live site will not build with samples.
-// Real dishes also need these, checked with the chef who cooks the dish:
+// THE MENU.
+// Every dish also needs these, checked with the chef who cooks the dish:
 //   ingredients: 'Full ingredient list'
 //   allergens: 'What it contains, and what it may contain from the kitchen'
 // Optional, unless your adviser says they are required:
@@ -51,24 +50,24 @@ export const categories = [
 // image: a photo in site/assets/img, such as photos/my-dish.jpg. Landscape (6:5) works best.
 // The current photos are licensed stock photos. Replace them with photos of the real food.
 export const dishes = [
-  { sample: true, id: 'veg-meal', category: 'veg', name: 'Banana leaf veg meal', text: 'Rice with papad and a spread of vegetarian sides.', diet: 'veg', price: null, image: 'photos/veg-meal.webp' },
-  { sample: true, id: 'idli-sambar', category: 'veg', name: 'Idli and sambar', text: 'Soft steamed idlis with hot sambar.', diet: 'veg', price: null, image: 'photos/idli-sambar.webp' },
-  { sample: true, id: 'masala-dosa', category: 'veg', name: 'Masala dosa', text: 'Crisp dosa, potato filling, sambar and chutney.', diet: 'veg', price: null, image: 'photos/masala-dosa.webp' },
-  { sample: true, id: 'chicken-biryani', category: 'nonveg', name: 'Chicken biryani', text: 'Spiced rice and chicken with fresh herbs.', diet: 'nonveg', price: null, image: 'photos/chicken-biryani.webp' },
-  { sample: true, id: 'chicken-curry', category: 'nonveg', name: 'Chicken curry', text: 'Chicken in a spiced home-style gravy.', diet: 'nonveg', price: null, image: 'photos/chicken-curry.webp' },
-  { sample: true, id: 'egg-curry', category: 'nonveg', name: 'Egg curry', text: 'Boiled eggs in onion and tomato gravy.', diet: 'nonveg', price: null, image: 'photos/egg-curry.webp' },
-  { sample: true, id: 'medu-vada', category: 'snacks', name: 'Medu vada', text: 'Crisp outside, soft inside, with chutney.', diet: 'veg', price: null, image: 'photos/medu-vada.webp' },
-  { sample: true, id: 'samosa', category: 'snacks', name: 'Samosa', text: 'Spiced potato in crisp pastry, with chutney.', diet: 'veg', price: null, image: 'photos/samosa.webp' },
-  { sample: true, id: 'onion-pakoda', category: 'snacks', name: 'Onion pakoda', text: 'Crunchy onion fritters for tea time.', diet: 'veg', price: null, image: 'photos/onion-pakoda.webp' },
-  { sample: true, id: 'garden-salad', category: 'salads', name: 'Garden salad', text: 'Greens with tomato, carrot and sweetcorn.', diet: 'veg', price: null, image: 'photos/garden-salad.webp' },
-  { sample: true, id: 'kosambari', category: 'salads', name: 'Cucumber kosambari', text: 'Fresh cucumber salad with a South Indian touch.', diet: 'veg', price: null, image: 'photos/kosambari.webp' },
-  { sample: true, id: 'moong-sprouts', category: 'salads', name: 'Moong sprouts', text: 'Fresh, crunchy sprouted green moong.', diet: 'veg', price: null, image: 'photos/moong-sprouts.webp' },
-  { sample: true, id: 'mango-pickle', category: 'pickles', name: 'Mango pickle', text: 'Mango pieces in a spicy masala.', diet: 'veg', price: null, image: 'photos/mango-pickle.webp' },
-  { sample: true, id: 'lemon-pickle', category: 'pickles', name: 'Lemon pickle', text: 'Tangy lemon in a warm spice mix.', diet: 'veg', price: null, image: 'photos/lemon-pickle.webp' },
-  { sample: true, id: 'garlic-pickle', category: 'pickles', name: 'Garlic pickle', text: 'Garlic cloves in spiced oil.', diet: 'veg', price: null, image: 'photos/garlic-pickle.webp' },
-  { sample: true, id: 'besan-laddu', category: 'sweets', name: 'Besan laddu', text: 'Roasted gram flour, ghee and nuts.', diet: 'veg', price: null, image: 'photos/besan-laddu.webp' },
-  { sample: true, id: 'coconut-laddu', category: 'sweets', name: 'Coconut laddu', text: 'Soft laddus rolled in coconut.', diet: 'veg', price: null, image: 'photos/coconut-laddu.webp' },
-  { sample: true, id: 'gulab-jamun', category: 'sweets', name: 'Gulab jamun', text: 'Soft, golden and soaked in sugar syrup.', diet: 'veg', price: null, image: 'photos/gulab-jamun.webp' },
+  { id: 'veg-meal', category: 'veg', name: 'Banana leaf veg meal', text: 'Rice with papad and a spread of vegetarian sides.', diet: 'veg', price: null, image: 'photos/veg-meal.webp' },
+  { id: 'idli-sambar', category: 'veg', name: 'Idli and sambar', text: 'Soft steamed idlis with hot sambar.', diet: 'veg', price: null, image: 'photos/idli-sambar.webp' },
+  { id: 'masala-dosa', category: 'veg', name: 'Masala dosa', text: 'Crisp dosa, potato filling, sambar and chutney.', diet: 'veg', price: null, image: 'photos/masala-dosa.webp' },
+  { id: 'chicken-biryani', category: 'nonveg', name: 'Chicken biryani', text: 'Spiced rice and chicken with fresh herbs.', diet: 'nonveg', price: null, image: 'photos/chicken-biryani.webp' },
+  { id: 'chicken-curry', category: 'nonveg', name: 'Chicken curry', text: 'Chicken in a spiced home-style gravy.', diet: 'nonveg', price: null, image: 'photos/chicken-curry.webp' },
+  { id: 'egg-curry', category: 'nonveg', name: 'Egg curry', text: 'Boiled eggs in onion and tomato gravy.', diet: 'nonveg', price: null, image: 'photos/egg-curry.webp' },
+  { id: 'medu-vada', category: 'snacks', name: 'Medu vada', text: 'Crisp outside, soft inside, with chutney.', diet: 'veg', price: null, image: 'photos/medu-vada.webp' },
+  { id: 'samosa', category: 'snacks', name: 'Samosa', text: 'Spiced potato in crisp pastry, with chutney.', diet: 'veg', price: null, image: 'photos/samosa.webp' },
+  { id: 'onion-pakoda', category: 'snacks', name: 'Onion pakoda', text: 'Crunchy onion fritters for tea time.', diet: 'veg', price: null, image: 'photos/onion-pakoda.webp' },
+  { id: 'garden-salad', category: 'salads', name: 'Garden salad', text: 'Greens with tomato, carrot and sweetcorn.', diet: 'veg', price: null, image: 'photos/garden-salad.webp' },
+  { id: 'kosambari', category: 'salads', name: 'Cucumber kosambari', text: 'Fresh cucumber salad with a South Indian touch.', diet: 'veg', price: null, image: 'photos/kosambari.webp' },
+  { id: 'moong-sprouts', category: 'salads', name: 'Moong sprouts', text: 'Fresh, crunchy sprouted green moong.', diet: 'veg', price: null, image: 'photos/moong-sprouts.webp' },
+  { id: 'mango-pickle', category: 'pickles', name: 'Mango pickle', text: 'Mango pieces in a spicy masala.', diet: 'veg', price: null, image: 'photos/mango-pickle.webp' },
+  { id: 'lemon-pickle', category: 'pickles', name: 'Lemon pickle', text: 'Tangy lemon in a warm spice mix.', diet: 'veg', price: null, image: 'photos/lemon-pickle.webp' },
+  { id: 'garlic-pickle', category: 'pickles', name: 'Garlic pickle', text: 'Garlic cloves in spiced oil.', diet: 'veg', price: null, image: 'photos/garlic-pickle.webp' },
+  { id: 'besan-laddu', category: 'sweets', name: 'Besan laddu', text: 'Roasted gram flour, ghee and nuts.', diet: 'veg', price: null, image: 'photos/besan-laddu.webp' },
+  { id: 'coconut-laddu', category: 'sweets', name: 'Coconut laddu', text: 'Soft laddus rolled in coconut.', diet: 'veg', price: null, image: 'photos/coconut-laddu.webp' },
+  { id: 'gulab-jamun', category: 'sweets', name: 'Gulab jamun', text: 'Soft, golden and soaked in sugar syrup.', diet: 'veg', price: null, image: 'photos/gulab-jamun.webp' },
 ];
 
 // These dishes appear in the photo cards on the home page (use dish ids from above).

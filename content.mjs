@@ -26,7 +26,7 @@ export const business = {
   complianceApproved: false, // An adviser has checked that all required seller, chef, FSSAI, food and price details are shown
   policyDate: '', // Required: date the policies were approved, for example '15 January 2027'
 
-  areas: ['Vijayanagar', 'Chandra Layout', 'Attiguppe', 'RPC Layout', 'Nagarabhavi', 'Govindarajanagar'],
+  areas: ['All of Bangalore'],
 };
 
 export const categories = [
@@ -90,7 +90,7 @@ export const chefs = [];
 export const faqs = [
   ['Is Mani Ruchi a cloud kitchen?', 'No. Mani Ruchi is a platform that connects home chefs with food lovers. Each chef cooks in their own home kitchen.'],
   ['Can I order on this website?', 'No. You can see the menu here, but you cannot place an order. If you have a question, call us or message us on Instagram.'],
-  ['Which areas do you serve?', 'We serve Vijayanagar, Chandra Layout, Attiguppe, RPC Layout, Nagarabhavi and Govindarajanagar.'],
+  ['Which areas do you serve?', 'We serve all of Bangalore.'],
   ['Is there an app?', 'The Mani Ruchi app is being built. Until it is ready, you can call us or message us on Instagram.'],
   ['Who can join as a home chef?', 'Homemakers, passionate cooks, retired people and anyone who loves cooking can apply.'],
 ];

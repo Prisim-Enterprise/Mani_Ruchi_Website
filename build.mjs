@@ -202,15 +202,15 @@ const chefSteps = [
   ['Earn', 'We deliver, and you earn with every order.'],
 ];
 
-page('index.html', 'Mani Ruchi | Homemade food in West Bengaluru',
-  'Homemade meals, snacks, pickles and sweets from home chefs in West Bengaluru. See the Mani Ruchi menu.', `
+page('index.html', 'Mani Ruchi | Homemade food in Bangalore',
+  'Homemade meals, snacks, pickles and sweets from home chefs in Bangalore. See the Mani Ruchi menu.', `
 <section class="hero"><div class="wrap herotext"><h1>Served with perfection</h1>
 <p>Mani Ruchi brings you food from home chefs who cook in their own kitchens.</p><div class="actions"><a class="btn light" href="menu.html">See the menu</a><a class="btn outline" href="join.html">Become a chef</a></div></div>
 <svg class="wave" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150C220 20 430 20 690 130S1190 270 1440 90V320H0Z"/></svg>
 ${hero('curry-leaf', 'float l1')}${hero('curry-leaf', 'float l2')}
 <div class="showcase" role="img" aria-label="Biryani, masala dosa, chicken curry and other dishes, shown one at a time">${heroDishes.map((name, i) => `<div class="item" data-slot="${i}"><div class="bob">${hero(name, 'star').replace('<img', `<img fetchpriority="${i ? 'low' : 'high'}"`)}</div></div>`).join('')}</div></section>
 
-<section class="areas"><div class="wrap"><h2>We serve</h2><ul>${b.areas.map(a => `<li>${esc(a)}</li>`).join('')}</ul></div></section>
+<section class="areas"><div class="wrap"><h2>We serve <span>${esc(b.areas.join(', ').replace(/^All /, 'all '))}</span></h2></div></section>
 
 <section class="band"><div class="wrap"><div class="title"><h2>What are you hungry for?</h2><p>Everyday meals and evening snacks, plus pickles and sweets to keep at home.</p></div>
 <div class="cats">${categories.map(c => `<a class="cat ${c.id}" href="menu.html#${c.id}"><div><h3>${esc(c.name)}</h3><p>${esc(c.text)}</p></div>${img(c.image)}</a>`).join('')}</div></div></section>
@@ -254,7 +254,7 @@ ${b.preview ? '<div class="notice"><p class="wrap">Sample menu for this website 
 <section class="band menuband" aria-label="Menu"><div class="wrap">${categories.map(c => `<section class="group" data-group="${c.id}" aria-labelledby="h-${c.id}"><h2 id="h-${c.id}">${esc(c.name)}</h2><div class="dishes">${dishes.filter(d => d.category === c.id).map(dishCard).join('')}</div></section>`).join('')}</div></section>`);
 
 page('chefs.html', 'Our home chefs | Mani Ruchi',
-  'Mani Ruchi connects food lovers with verified home chefs who cook in their own kitchens in West Bengaluru.', `
+  'Mani Ruchi connects food lovers with verified home chefs who cook in their own kitchens in Bangalore.', `
 <section class="pagehead"><div class="wrap title"><h1>Real cooks, real home kitchens</h1><p>Our home chefs cook fresh food in small batches.</p></div></section>
 <section class="band"><div class="wrap">${chefs.length
     ? `<div class="chefs">${chefs.map(c => `<article class="chef">${img(c.image, c.name)}<h2>${esc(c.name)}</h2><p><strong>${esc(c.speciality)}</strong>, ${esc(c.area)}</p><p>${esc(c.story)}</p>${c.fssai ? `<p>FSSAI: ${esc(c.fssai)}</p>` : ''}</article>`).join('')}</div>`
@@ -262,7 +262,7 @@ page('chefs.html', 'Our home chefs | Mani Ruchi',
 <section class="band green"><div class="wrap"><h2>How our chefs cook</h2><ul class="promises"><li><h3>In real homes</h3><p>Verified home chefs cook in their own clean kitchens.</p></li><li><h3>In small batches</h3><p>There is no bulk cooking, so your food is as fresh as possible.</p></li><li><h3>Without reheating</h3><p>Your food is cooked fresh, not warmed up again.</p></li></ul></div></section>`, closing);
 
 page('join.html', 'Become a home chef | Mani Ruchi',
-  'Cook from your own kitchen in West Bengaluru and earn with every order. Contact Mani Ruchi to become a home chef.', `
+  'Cook from your own kitchen in Bangalore and earn with every order. Contact Mani Ruchi to become a home chef.', `
 <section class="pagehead turmeric"><div class="wrap title"><h1>Cook at home. Earn from every order.</h1><p>Choose your own dishes and timings. You do the cooking, and we take care of delivery.</p></div></section>
 <section class="band"><div class="wrap split top"><div><h2>How it works</h2>${steps(chefSteps)}
 <h2 class="gap">Who can apply?</h2><ul class="ticks"><li>Homemakers</li><li>Passionate cooks</li><li>Retired people</li><li>Anyone who loves cooking</li></ul>
@@ -273,7 +273,7 @@ page('join.html', 'Become a home chef | Mani Ruchi',
 <p class="hint">Our <a href="privacy.html">Privacy policy</a> explains how we use your details.</p></div></div></section>`);
 
 page('about.html', 'About and contact | Mani Ruchi',
-  'Learn about Mani Ruchi, the home chef platform serving West Bengaluru, and contact the team.', `
+  'Learn about Mani Ruchi, the home chef platform serving all of Bangalore, and contact the team.', `
 <section class="pagehead"><div class="wrap title"><h1>Homemade food, shared with more homes</h1><p>Mani Ruchi connects talented home chefs with people who love homemade food.</p></div></section>
 <section class="band"><div class="wrap split"><div><h2>Good for those who cook and those who eat</h2><p class="lead">Customers get hygienic, fresh and tasty food. Home chefs earn from what they love doing.</p><p>Every order supports a local home chef. Together, we build a community of love.</p></div>${scene('banana-leaf-meal', 'Rice, papad and side dishes on a banana leaf')}</div></section>
 <section class="band terracotta" id="contact"><div class="wrap"><h2>Talk to us</h2><div class="contacts"><a href="tel:+${esc(b.phoneIntl)}"><span>Call</span><strong>${esc(b.phone)}</strong></a><a href="https://www.instagram.com/${esc(b.instagram)}/"><span>Instagram</span><strong>@${esc(b.instagram)}</strong></a></div></div></section>

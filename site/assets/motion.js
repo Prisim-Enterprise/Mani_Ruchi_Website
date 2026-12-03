@@ -7,7 +7,7 @@
   const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
 
   // Sections swing into view. Anything already on screen is never hidden.
-  const targets = '.cat, .feature, .dish, .chef, .gallery img, .scene, .steps li, .ticks li, .promises li, .contacts a, .slip, .faqs details, .credits li, .policy section, .band h2';
+  const targets = '.cat, .feature, .treat, .dish, .chef, .gallery img, .scene, .steps li, .ticks li, .promises li, .contacts a, .slip, .faqs details, .credits li, .policy section, .band h2';
   const show = el => {
     if (!el.classList.contains('rise')) return;
     el.classList.remove('rise');
@@ -42,7 +42,7 @@
   }));
 
   // Cards tilt towards a mouse. Touch screens skip this.
-  $$('.cat, .feature, .dish, .chef, .gallery img, .scene, .contacts a').forEach(el => {
+  $$('.cat, .feature, .treat, .dish, .chef, .gallery img, .scene, .contacts a').forEach(el => {
     el.classList.add('tilt');
     const strength = el.matches('.dish, .scene') ? 5 : 9;
     el.addEventListener('pointermove', e => {

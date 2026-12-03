@@ -272,5 +272,53 @@ export const credits = [
     "licence": "Pexels License",
     "licenceUrl": "https://www.pexels.com/license/",
     "source": "https://www.pexels.com/photo/assorted-food-on-a-banana-leaf-9266190/"
+  },
+  {
+    "shows": "Ghee Mysore pak",
+    "title": "Ghee Mysore Pak",
+    "by": "Vaidehi Pujary",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ghee_Mysore_Pak.jpg"
+  },
+  {
+    "shows": "Obbattu",
+    "title": "Obbattu",
+    "by": "GaneshDatta",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Obbattu.jpg"
+  },
+  {
+    "shows": "Semiya payasam (cropped by us)",
+    "title": "Semiya Payasam Vermicelli Kheer",
+    "by": "Divya Kudua",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Semiya_Payasam_Vermicelli_Kheer.jpg"
+  },
+  {
+    "shows": "Rava kesari",
+    "title": "Sweet Kesari South Indian Dish",
+    "by": "Balamurugan Natarajan",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sweet_Kesari_South_Indian_Dish_(582420082).jpg"
+  },
+  {
+    "shows": "Carrot halwa (cropped by us)",
+    "title": "Gajjar ka halwa (carrot halwa)",
+    "by": "Prerna Jaddwani",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gajjar_ka_halwa_(carrot_halwa).JPG"
+  },
+  {
+    "shows": "Rasmalai",
+    "title": "Rasa malai",
+    "by": "Subhransuphotography",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rasa_malai.jpg"
   }
 ];

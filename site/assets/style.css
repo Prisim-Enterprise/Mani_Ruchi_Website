@@ -183,6 +183,18 @@ button { font-family: var(--text); }
 .feature h3, .feature p { position: relative; padding-inline: 1.5rem; background: #092a1d; }
 .feature h3 { padding-top: 1.25rem; }
 .feature p { padding-top: 0.25rem; padding-bottom: 1.5rem; }
+/* Desserts on the home page: tall photo cards with the name over the photo. */
+.dessertband { background: linear-gradient(180deg, #f8e7cf, var(--cream)); }
+.eyebrow { margin-bottom: 0.5rem; color: var(--terra); font-weight: 700; font-size: 0.875rem; letter-spacing: .14em; text-transform: uppercase; }
+.dessertband .title > div:last-child p { margin-bottom: 1.25rem; color: var(--soft); }
+.treats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; margin-top: 2.25rem; }
+.treat { position: relative; display: block; aspect-ratio: 4 / 5; border-radius: 1.5rem; overflow: hidden; color: #fff; text-decoration: none; background: var(--green); box-shadow: 0 1.25rem 2.5rem -1.5rem #3a240a99; }
+.treat img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2, .8, .25, 1); }
+.treat > div { position: absolute; inset: auto 0 0; padding: 3.5rem 1.25rem 1.25rem; background: linear-gradient(180deg, #0a2a1d00, #0a2a1dc7 50%, #0a2a1df2); }
+.treat h3 { font-size: 1.625rem; }
+.treat h3::after { content: ""; display: block; width: 2.25rem; height: 3px; margin-top: 0.5rem; border-radius: 3px; background: var(--turmeric); }
+.treat p { margin-top: 0.5rem; font-size: 0.9375rem; line-height: 1.4; color: #fff6e3e6; }
+@media (hover: hover) { .treat:hover img { transform: scale(1.08); } }
 .galleryband { padding-bottom: 0; }
 .gallery { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 1rem; margin-top: 2.25rem; }
 .gallery img { width: 100%; height: 100%; aspect-ratio: 1.1; object-fit: cover; border-radius: 1.25rem; }
@@ -232,6 +244,7 @@ button { font-family: var(--text); }
   .closing .wrap { min-height: 0; padding-block: 3.5rem min(15rem, 52vw); }
   .side { top: auto; bottom: -2rem; width: min(15rem, 52vw); translate: none; }
   .cats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .treats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cat { min-height: 22.5rem; }
   .cat img { width: 13.75rem; height: 13.75rem; }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -245,6 +258,10 @@ button { font-family: var(--text); }
   .showcase { --d: min(56vw, 60vh); --x1: 38vw; --x2: 41vw; --y1: .3; --y2: -.3; --s1: .36; --s2: .26; margin-top: 1.5rem; }
   .l1, .l2 { display: none; }
   .features { grid-template-columns: minmax(0, 1fr); }
+  .treats { gap: 0.875rem; }
+  .treat > div { padding: 2.5rem 0.875rem 0.875rem; }
+  .treat h3 { font-size: 1.25rem; }
+  .treat p { font-size: 0.8125rem; }
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
   .gallery img:first-child { grid-row: auto; grid-column: 1 / -1; }
   .credits, .policy { grid-template-columns: minmax(0, 1fr); }
@@ -321,7 +338,7 @@ button { font-family: var(--text); }
 
 /* Cards tilt towards the mouse, with a soft shine. */
 .tilt { position: relative; transform: perspective(60rem) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .25s ease-out, box-shadow .25s; }
-.cat.tilt::after, .feature.tilt::after, .dish.tilt::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), #ffffff59, #fff0 55%); opacity: 0; transition: opacity .25s; pointer-events: none; }
+.cat.tilt::after, .feature.tilt::after, .dish.tilt::after, .treat.tilt::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), #ffffff59, #fff0 55%); opacity: 0; transition: opacity .25s; pointer-events: none; }
 .cat img { transition: transform .45s cubic-bezier(.2, .8, .25, 1); }
 @media (hover: hover) {
   .tilt:hover { z-index: 2; box-shadow: 0 1.5rem 2.5rem -1rem #06251a80; }

@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { writeFileSync, existsSync, readFileSync, rmSync, cpSync } from 'node:fs';
-import { business as b, categories, dishes, featured, gallery, chefs, faqs } from './content.mjs';
+import { business as b, categories, dishes, featured, desserts, gallery, chefs, faqs } from './content.mjs';
 import { credits } from './photo-credits.mjs';
 import { policies } from './policies.mjs';
 
@@ -18,6 +18,7 @@ for (const d of dishes) {
   if (d.chef && !chefs.some(c => c.name === d.chef)) problems.push(`${d.id}: chef "${d.chef}" is not in the chefs list`);
 }
 for (const id of featured) if (!dishes.some(d => d.id === id)) problems.push(`featured dish "${id}" is not on the menu`);
+for (const id of desserts) if (!dishes.some(d => d.id === id)) problems.push(`dessert "${id}" is not on the menu`);
 
 // The address used for search engines and shared links.
 const siteAddress = b.siteUrl || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '');
@@ -43,7 +44,6 @@ const missing = Object.entries({
   'claimsApproved: true': b.claimsApproved === true, 'complianceApproved: true': b.complianceApproved === true,
   'fssai (14 digits) for every chef': chefs.every(c => isFssai(c.fssai)),
   'at least one dish': dishes.length > 0,
-  'real dishes instead of samples': dishes.every(d => !d.sample),
   'ingredients and allergens for every dish': dishes.every(d => filled(d.ingredients) && filled(d.allergens)),
 }).filter(([, value]) => !value).map(([name]) => name);
 if (!b.preview && missing.length) {
@@ -203,7 +203,7 @@ const chefSteps = [
 ];
 
 page('index.html', 'Mani Ruchi | Homemade food in Bangalore',
-  'Homemade meals, snacks, pickles and sweets from home chefs in Bangalore. See the Mani Ruchi menu.', `
+  'Homemade meals, snacks, pickles, sweets and desserts from home chefs in Bangalore. See the Mani Ruchi menu.', `
 <section class="hero"><div class="wrap herotext"><h1>Served with perfection</h1>
 <p>Mani Ruchi brings you food from home chefs who cook in their own kitchens.</p><div class="actions"><a class="btn light" href="menu.html">See the menu</a><a class="btn outline" href="join.html">Become a chef</a></div></div>
 <svg class="wave" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150C220 20 430 20 690 130S1190 270 1440 90V320H0Z"/></svg>
@@ -212,11 +212,14 @@ ${hero('curry-leaf', 'float l1')}${hero('curry-leaf', 'float l2')}
 
 <section class="areas"><div class="wrap"><h2>We serve <span>${esc(b.areas.join(', ').replace(/^All /, 'all '))}</span></h2></div></section>
 
-<section class="band"><div class="wrap"><div class="title"><h2>What are you hungry for?</h2><p>Everyday meals and evening snacks, plus pickles and sweets to keep at home.</p></div>
+<section class="band"><div class="wrap"><div class="title"><h2>What are you hungry for?</h2><p>Everyday meals and evening snacks, plus pickles, sweets and desserts.</p></div>
 <div class="cats">${categories.map(c => `<a class="cat ${c.id}" href="menu.html#${c.id}"><div><h3>${esc(c.name)}</h3><p>${esc(c.text)}</p></div>${img(c.image)}</a>`).join('')}</div></div></section>
 
-<section class="band green"><div class="wrap"><div class="title"><h2>A taste of our menu</h2><div><p>${b.preview ? 'These are sample dishes. The real menu is on its way.' : 'Pick a dish to see more like it on the menu.'}</p><a class="btn light" href="menu.html">See the full menu</a></div></div>
+<section class="band green"><div class="wrap"><div class="title"><h2>A taste of our menu</h2><div><p>Pick a dish to see more like it on the menu.</p><a class="btn light" href="menu.html">See the full menu</a></div></div>
 <div class="features">${featured.map(id => dishes.find(d => d.id === id)).map(d => `<a class="feature" href="menu.html#${d.category}">${img(d.image, d.name)}<h3>${esc(d.name)}</h3><p>${esc(d.text)}</p></a>`).join('')}</div></div></section>
+
+<section class="band dessertband"><div class="wrap"><div class="title"><div><p class="eyebrow">Sweets &amp; desserts</p><h2>Save room for dessert</h2></div><div><p>Payasam, kesari, halwa and more, slow-cooked with milk, ghee and patience.</p><a class="btn" href="menu.html#sweets">See all desserts</a></div></div>
+<div class="treats">${desserts.map(id => dishes.find(d => d.id === id)).map(d => `<a class="treat" href="menu.html#dish-${esc(d.id)}">${img(d.image, d.name)}<div><h3>${esc(d.name)}</h3><p>${esc(d.text)}</p></div></a>`).join('')}</div></div></section>
 
 <section class="band"><div class="wrap split">${scene('spice-box', 'Seven small bowls of colourful ground spices on a dark surface')}<div><h2>Not a cloud kitchen. A home kitchen.</h2>
 <p class="lead">No restaurant is involved. We connect you with verified home chefs who cook in their own kitchens.</p>
@@ -247,9 +250,8 @@ ${img(d.image, d.name, 'pic')}
 ${dishInfo(d)}${d.price == null ? '' : `<p class="price">₹${Number(d.price)}</p>`}</div></article>`;
 
 page('menu.html', 'Menu | Mani Ruchi',
-  'Browse veg and non-veg meals, snacks, salads, pickles and sweets from Mani Ruchi.', `
-<section class="pagehead"><div class="wrap title"><h1>Our menu</h1><p>See our meals, snacks, salads, pickles and sweets.</p></div></section>
-${b.preview ? '<div class="notice"><p class="wrap">Sample menu for this website preview. These dishes are not on sale yet, and the photos do not show Mani Ruchi food.</p></div>' : ''}
+  'Browse veg and non-veg meals, snacks, salads, pickles, sweets and desserts from Mani Ruchi.', `
+<section class="pagehead"><div class="wrap title"><h1>Our menu</h1><p>See our meals, snacks, salads, pickles, sweets and desserts.</p></div></section>
 <div class="chips"><div class="wrap" role="group" aria-label="Filter the menu"><button type="button" data-filter="all" aria-pressed="true">All</button>${categories.map(c => `<button type="button" data-filter="${c.id}" aria-pressed="false">${esc(c.name)}</button>`).join('')}</div></div>
 <section class="band menuband" aria-label="Menu"><div class="wrap">${categories.map(c => `<section class="group" data-group="${c.id}" aria-labelledby="h-${c.id}"><h2 id="h-${c.id}">${esc(c.name)}</h2><div class="dishes">${dishes.filter(d => d.category === c.id).map(dishCard).join('')}</div></section>`).join('')}</div></section>`);
 

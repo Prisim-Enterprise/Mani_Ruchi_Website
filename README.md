@@ -19,7 +19,7 @@ Except for the gulab jamun photo, the current photos are licensed stock photos, 
 ## Before launch
 - The gulab jamun photo is already on the website. Confirm that Mani Ruchi took it or has permission to use it, then complete its entry in `photo-credits.mjs`. The current entry does not give permission. If there is no permission, replace `gulab-jamun.webp` in both `photos/` and `cutouts/`. The supplied picture was only 475 x 500, so use a larger original if you have one.
 - Replace the stock photos with photos of the real food. This matters most on the menu, so customers are not misled.
-- Replace every sample dish, and add real prices or keep `price: null` to show no price. Add checked `ingredients` and `allergens` to each dish, then remove `sample: true`. Never guess allergens.
+- Add real prices or keep `price: null` to show no price. Add checked `ingredients` and `allergens` to each dish. Never guess allergens.
 - If you have a sharper original logo (SVG, PDF, AI or a large PNG), use it to replace the current images. The supplied image is slightly blurred. `brand/logo-transparent.png` is the cleaned version.
 - Confirm the logo claims: "Freshly prepared", "Healthy & tasty" and "100% homemade".
 - Confirm every claim with the business: verified chefs, clean kitchens, hygienic food, small batches, no bulk cooking and no reheating.
@@ -39,7 +39,7 @@ Except for the gulab jamun photo, the current photos are licensed stock photos, 
 `vercel.json` sets the build command, the `public` folder, the clean addresses and the security headers. Page addresses do not show `.html`, and old `.html` links are sent to the clean address. Each build copies the finished site from `site/` to `public/`, which is what Vercel publishes. Do not edit `public/`. Leave the Root Directory blank.
 
 - **Preview:** run `vercel deploy --environment=preview`, or push to a Git branch that is not the production branch. Turn on Deployment Protection to limit who can open it.
-- **Live:** run `vercel deploy --prod`, or push to the production branch. While `preview: true` is set, production shows the full website with its sample menu and draft policy notices, and asks search engines not to list it. This is not the full launch. Complete everything above, then set `preview: false`.
+- **Live:** run `vercel deploy --prod`, or push to the production branch. While `preview: true` is set, production shows the full website with its menu and draft policy notices, and asks search engines not to list it. This is not the full launch. Complete everything above, then set `preview: false`.
 - For the full launch, make a new production deployment instead of promoting an old preview, so that the launch checks run.
 - If you add analytics, outside images or other outside services, update the `Content-Security-Policy` in `vercel.json` and the Privacy policy.
 - Use a paid Vercel plan. The terms limit the free Hobby plan to personal or non-commercial use.

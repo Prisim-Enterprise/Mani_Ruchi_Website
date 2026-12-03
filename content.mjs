@@ -35,7 +35,7 @@ export const categories = [
   { id: 'snacks', name: 'Snacks', text: 'Tasty bites for your evening hunger.', image: 'cutouts/samosa.webp' },
   { id: 'salads', name: 'Salads', text: 'Fresh, healthy and crunchy.', image: 'cutouts/garden-salad.webp' },
   { id: 'pickles', name: 'Pickles', text: 'Traditional, homemade and authentic.', image: 'cutouts/chilli-pickle.webp' },
-  { id: 'sweets', name: 'Sweets', text: 'Homemade for your sweet moments.', image: 'cutouts/coconut-laddu-plate.webp' },
+  { id: 'sweets', name: 'Sweets & desserts', text: 'Laddus, payasam and halwa, made at home.', image: 'cutouts/coconut-laddu-plate.webp' },
 ];
 
 // Category images have transparent backgrounds (cutouts folder).
@@ -68,10 +68,19 @@ export const dishes = [
   { id: 'besan-laddu', category: 'sweets', name: 'Besan laddu', text: 'Roasted gram flour, ghee and nuts.', diet: 'veg', price: null, image: 'photos/besan-laddu.webp' },
   { id: 'coconut-laddu', category: 'sweets', name: 'Coconut laddu', text: 'Soft laddus rolled in coconut.', diet: 'veg', price: null, image: 'photos/coconut-laddu.webp' },
   { id: 'gulab-jamun', category: 'sweets', name: 'Gulab jamun', text: 'Soft, golden and soaked in sugar syrup.', diet: 'veg', price: null, image: 'photos/gulab-jamun.webp' },
+  { id: 'mysore-pak', category: 'sweets', name: 'Ghee Mysore pak', text: 'Gram flour fudge, rich with ghee. A Karnataka favourite.', diet: 'veg', price: null, image: 'photos/mysore-pak.webp' },
+  { id: 'obbattu', category: 'sweets', name: 'Obbattu', text: 'Soft flatbread filled with jaggery and chana dal, served with ghee.', diet: 'veg', price: null, image: 'photos/obbattu.webp' },
+  { id: 'semiya-payasam', category: 'sweets', name: 'Semiya payasam', text: 'Vermicelli slow-cooked in milk with cardamom and saffron.', diet: 'veg', price: null, image: 'photos/semiya-payasam.webp' },
+  { id: 'rava-kesari', category: 'sweets', name: 'Rava kesari', text: 'Semolina roasted in ghee, with cashews and raisins.', diet: 'veg', price: null, image: 'photos/rava-kesari.webp' },
+  { id: 'carrot-halwa', category: 'sweets', name: 'Carrot halwa', text: 'Grated carrots slow-cooked in milk and ghee, topped with nuts.', diet: 'veg', price: null, image: 'photos/carrot-halwa.webp' },
+  { id: 'rasmalai', category: 'sweets', name: 'Rasmalai', text: 'Soft paneer dumplings in chilled saffron milk.', diet: 'veg', price: null, image: 'photos/rasmalai.webp' },
 ];
 
 // These dishes appear in the photo cards on the home page (use dish ids from above).
 export const featured = ['masala-dosa', 'chicken-curry', 'medu-vada'];
+
+// These dishes appear in the desserts section of the home page (use dish ids from above). Four fit best.
+export const desserts = ['semiya-payasam', 'rava-kesari', 'carrot-halwa', 'rasmalai'];
 
 // Home page gallery: [photo, description]. The first photo is the large one.
 export const gallery = [
